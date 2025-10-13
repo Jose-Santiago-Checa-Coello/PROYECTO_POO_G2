@@ -17,6 +17,7 @@ public class PROYECTO_POO_G2 {
     public static void main(String[] args) {
         System.out.println("Hola munado");
         System.out.println("Oye tu!");
+        System.out.println("si tu!");
     }
     
 }
