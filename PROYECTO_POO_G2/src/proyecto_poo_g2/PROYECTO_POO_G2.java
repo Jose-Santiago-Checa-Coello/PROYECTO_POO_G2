@@ -15,9 +15,9 @@ public class PROYECTO_POO_G2 {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        System.out.println("Hola munado");
-        System.out.println("Oye tu!");
-        System.out.println("si tu!");
+        for(int i=0;i<5;i++){
+            System.out.println(i);
+        }
     }
     
 }
