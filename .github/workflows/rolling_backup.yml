@@ -1,21 +1,28 @@
 name: Respaldo de Version Anterior
 
+# Define cuándo se activa este flujo de trabajo
 on:
   push:
     branches:
-      - main  # Se activa cuando se fusiona un Pull Request a 'main'
-
+      - main  # Se activa inmediatamente después de cualquier push a la rama 'main'
+      
 jobs:
   crear_respaldo:
     runs-on: ubuntu-latest
+    
+    # PERMISOS CRUCIALES: Esto resuelve el error 403.
+    # El token necesita permiso de escritura para hacer el 'push -f'.
+    permissions:
+      contents: write 
+      
     steps:
       - name: Checkout del código
         uses: actions/checkout@v4
         with:
-          # Necesitamos el historial completo para encontrar el commit anterior
+          # Necesitamos el historial completo para identificar el commit anterior
           fetch-depth: 0 
           
-      - name: Configurar Git
+      - name: Configurar usuario Git para el bot de acciones
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -23,18 +30,15 @@ jobs:
       - name: Identificar el commit anterior a la fusión
         id: get_parent
         run: |
-          # El commit de la fusión tiene dos padres. El segundo padre (HEAD^2)
-          # es el commit de la rama principal *antes* de la fusión.
-          # Usamos HEAD^ para un 'merge commit' de tipo squash/rebase
-          # Pero para una fusión de tipo 'merge' simple, el segundo padre es el que nos interesa.
-          # Para simplificar y cubrir el caso de 'squash/rebase' (más común en PRs)
-          # Usaremos el padre inmediato (HEAD^), que es el commit anterior en la línea principal.
+          # Obtenemos el hash del commit justo antes de la fusión.
+          # Esto es la última versión estable del código.
           PARENT_COMMIT=$(git rev-parse HEAD^)
           echo "RESPALDO_COMMIT=$PARENT_COMMIT" >> $GITHUB_ENV
-          echo "Creando respaldo de: $PARENT_COMMIT"
+          echo "Identificando commit para respaldo: $PARENT_COMMIT"
 
       - name: Sobrescribir la rama de respaldo
-        # Esta acción mueve la rama 'version-anterior-estable' al commit anterior,
-        # reemplazando el respaldo viejo.
+        # La rama 'respaldo_anterior' es forzada a apuntar al commit anterior,
+        # eliminando el respaldo viejo y reemplazándolo por el nuevo.
         run: |
           git push -f origin ${{ env.RESPALDO_COMMIT }}:refs/heads/respaldo_anterior
+          echo "Respaldo rotativo creado en la rama 'respaldo_anterior'."
