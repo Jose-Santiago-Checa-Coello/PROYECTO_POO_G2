@@ -1,0 +1,20 @@
+# Ignorar archivos de Java/IDE comunes
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.lock
+*.iml
+
+# Ignorar carpetas de compilación
+/bin/
+/out/
+/target/
+/build/
+
+# Ignorar archivos de datos sensibles y configuraciones reales
+# Reemplaza 'config.properties' por el nombre real de tu archivo de credenciales
+config.properties
+.env
+.DS_Store
