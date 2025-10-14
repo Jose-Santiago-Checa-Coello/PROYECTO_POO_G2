@@ -16,6 +16,7 @@ public class PROYECTO_POO_G2 {
      */
     public static void main(String[] args) {
         System.out.println("Hola mundo!");
+        System.out.println("Eduardo");
     }
     
 }
