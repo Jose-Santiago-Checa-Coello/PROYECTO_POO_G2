@@ -3,11 +3,51 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package proyecto_poo_g2.modelos;
-
+import java.math.BigDecimal;
+import java.util.Objects;
 /**
  *
  * @author HP
  */
 public class Habitacion {
+    private int numero;
+    private String tipo;
+    private BigDecimal tarifaBase;
+    private EstadoHabitacion estado;
     
-}
+    public Habitacion( int numero, String tipo, BigDecimal tarifaBase) {
+        this.numero= numero;
+        this.estado= EstadoHabitacion.DISPONIBLE;
+        this.tipo= tipo;
+        this.tarifaBase= tarifaBase;
+        
+    }
+    public int getNumero(){
+        return numero; 
+    }
+    public String getTipo(){
+        return tipo;
+    }
+    public EstadoHabitacion getEstado(){
+        return estado;
+    }
+    public BigDecimal getTarifaBase(){
+        return tarifaBase;
+    }
+    public void setEstado(EstadoHabitacion estado){
+        this.estado=estado;
+    }
+    public String toString(){
+        return 
+        "Habitacion:" +"\n"+
+        "numero" + numero + "\n" + 
+        "Tiene de un precio: " + tarifaBase + "\n" +
+        "Estado: " + estado;
+         
+    }
+       
+    
+    }
+    
+    
+    
