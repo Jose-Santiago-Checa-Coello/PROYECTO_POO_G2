@@ -143,6 +143,8 @@ public class PROYECTO_POO_G2 {
             estado = habitacion.getEstado();
             System.out.println("Habitacion "+(a+1)+" | Numero: "+numero+" | Tipo: "+tipo+" | Precio: "+precio);
         }
+        System.out.println("Presione enter para continuar...");
+        sc.nextLine();
     }
     public static void presentacion_clientes(){
         
