@@ -1,0 +1,81 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package proyecto_poo_g2.modelos;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.Objects;
+import java.time.temporal.ChronoUnit;
+/**
+ *
+ * @author HP
+ */
+public class Reserva {
+    private static int contador =1;
+    
+    private Cliente cliente;
+    private int codigo;
+    private Habitacion habitacion;
+    private EstadoReserva estado;
+    private BigDecimal total;
+    private LocalDate entrada;
+    private LocalDate salida;
+    
+    public Reserva(Cliente cliente, Habitacion habitacion,
+            LocalDate entrada, LocalDate salida){
+            this.codigo = contador++;
+            this.cliente= cliente;
+            this.codigo= codigo;
+            this.entrada= entrada;
+            this.estado= estado;
+            this.salida= salida;
+            this.total= calcularTotal();
+            this.habitacion= habitacion;
+    }
+    public BigDecimal calcularTotal() {
+
+       long noches = ChronoUnit.DAYS.between(entrada, salida);
+       if (noches <= 0) {
+           return BigDecimal.ZERO;
+       } else {
+           if (habitacion instanceof HabitacionSuite) {
+               HabitacionSuite suite = (HabitacionSuite) habitacion;
+               BigDecimal tarifaConRecargo = suite.calcularTarifaConRecargo();
+               return tarifaConRecargo.multiply(BigDecimal.valueOf(noches));
+           } else {
+               BigDecimal tarifaBase = habitacion.getTarifaBase();
+               return tarifaBase.multiply(BigDecimal.valueOf(noches));
+           }
+       }
+   }
+   
+   
+    public String toString(){
+        return "Reserva"+
+                "codigo:"+codigo+"\n"+
+                "cliente:" + cliente.getNombre()+"\n"+
+                "habitacion:" + habitacion.getNumero()+"\n"+
+                "entrada:" + entrada+"\n"+
+                "salida:" + salida +"\n"+
+                "estado" + estado +"\n"+
+                "total:" + total +"\n";
+    }
+    public boolean equals(Object o){
+        if (this == o)return true;
+        if(!(o instanceof Reserva))return false;
+        Reserva reserva=(Reserva)o;
+        return codigo==reserva.codigo;
+        
+    }
+    public int hashCode(){
+        return Objects.hash(codigo);
+    }
+}
+                
+                
+    
+
+    
+    
+
