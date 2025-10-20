@@ -1,11 +1,18 @@
 package proyecto_poo_g2;
 
-import java.util.Scanner;
-public class PROYECTO_POO_G2 {
 
+import clases.*;
+import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.List;
+import java.math.BigDecimal;
+
+public class PROYECTO_POO_G2 {
+    static Scanner sc = new Scanner(System.in);
+    static Hotel miHotel = new Hotel();
     
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        
         int opciones;
         do{
             System.out.println("------RESERVACIONES DE HOTEL------");
@@ -29,13 +36,15 @@ public class PROYECTO_POO_G2 {
             
             switch(opciones){
                 case 1:
-                    
+                    miHotel.agregarHabitacion(crear_habitacion());
+                    System.out.println(miHotel.getHabitaciones());
                     break;
                 case 2:
-                    
+                    miHotel.agregarCliente(crear_cliente());
+                    System.out.println(miHotel.getClientes());
                     break;
                 case 3:
-                    
+                    presentacion_habitaciones();
                     break;
                 case 4:
                     
@@ -75,5 +84,67 @@ public class PROYECTO_POO_G2 {
         } while (opciones != 13);
                 
     }
+    public static clases.Cliente crear_cliente(){
+        System.out.println("Ingrese el número de cédula del cliente: ");
+        String cedula = sc.nextLine();
+        
+        System.out.println("Ingrese el nombre completo del cliente: ");
+        String nombre = sc.nextLine();
+        
+        System.out.println("Ingrese el número de teléfono del cliente: ");
+        String telefono = sc.nextLine();
+        
+        Cliente nuevo_cliente = new Cliente(cedula,nombre,telefono);
+        return nuevo_cliente;
+    }
+    public static clases.Habitacion crear_habitacion(){
+        System.out.println("Ingrese el número de la nueva habitación: ");
+        int numero_habitacion = sc.nextInt();
+        sc.nextLine();
+        
+        System.out.println("Ingrese el tipo de habitacion: ");
+        String tipo_habitacion = sc.nextLine();
+        
+        System.out.println("Ingrese la tarifa base de la habitación: ");
+        BigDecimal tarifaBase = new BigDecimal(sc.nextLine());
+        
+        Habitacion nueva_habitacion = new HabitacionEstandar(0,new BigDecimal("0")); 
+        //Se define una habitación vacía por defecto, corregir al agregar excepciones
+        
+        switch(tipo_habitacion){
+            case "ESTANDAR":
+                nueva_habitacion = new HabitacionEstandar(numero_habitacion,tarifaBase);
+                break;
+            case "SUITE":
+                System.out.println("La habitacion ingresada es de tipo SUITE, ingrese el recargo por esta habitacio");
+                BigDecimal recargo = sc.nextBigDecimal();
+                nueva_habitacion = new HabitacionSuite(numero_habitacion,tarifaBase,recargo);
+        }
+        return nueva_habitacion;
+    }
     
+    public static void presentacion_habitaciones(){
+        Habitacion habitacion;
+        int numero;
+        String tipo;
+        EstadoHabitacion estado;
+        BigDecimal precio = new BigDecimal("0");
+        List<Habitacion> habitaciones = miHotel.getHabitaciones();
+        for (int a=0; a<habitaciones.size() ;a+=1){
+            habitacion = habitaciones.get(a);
+            numero = habitacion.getNumero();
+            tipo = habitacion.getTipo();
+            if (habitacion instanceof HabitacionEstandar){
+                precio = habitacion.getTarifaBase();
+            }else if (habitacion instanceof HabitacionSuite){
+                HabitacionSuite habitacionsuite = (HabitacionSuite) habitacion;
+                precio = habitacionsuite.calcularTarifaConRecargo();
+            }
+            estado = habitacion.getEstado();
+            System.out.println("Habitacion "+(a+1)+" | Numero: "+numero+" | Tipo: "+tipo+" | Precio: "+precio);
+        }
+    }
+    public static void presentacion_clientes(){
+        
+    }
 }

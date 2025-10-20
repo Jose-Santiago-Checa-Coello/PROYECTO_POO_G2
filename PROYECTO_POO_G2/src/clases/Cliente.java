@@ -1,5 +1,5 @@
 
-package proyecto_poo_g2.modelos;
+package clases;
 import java.util.Objects;
 /**
  *
@@ -28,10 +28,10 @@ public class Cliente {
     }
     public String toString(){
         return 
-        "Cliente" + "\n" +
-        "Nombre:"+"\n" + 
-        "Cedula:" + cedula+ "\n" +
-        "Telefono " + telefono;
+        "-Cliente" + "\n" +
+        "-Nombre:"+ nombre+ "\n" + 
+        "-Cedula:" + cedula+ "\n" +
+        "-Telefono " + telefono;
          
     }
     

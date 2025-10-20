@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package proyecto_poo_g2.modelos;
+package clases;
 import java.math.BigDecimal;
 import java.util.Objects;
 /**
@@ -15,7 +15,9 @@ public class Habitacion {
     private BigDecimal tarifaBase;
     private EstadoHabitacion estado;
     
-    public Habitacion( int numero, String tipo, BigDecimal tarifaBase) {
+    public Habitacion(int numero, 
+            String tipo, 
+            BigDecimal tarifaBase) {
         this.numero= numero;
         this.estado= EstadoHabitacion.DISPONIBLE;
         this.tipo= tipo;
@@ -39,10 +41,10 @@ public class Habitacion {
     }
     public String toString(){
         return 
-        "Habitacion:" +"\n"+
-        "numero" + numero + "\n" + 
-        "Tiene de un precio: " + tarifaBase + "\n" +
-        "Estado: " + estado;
+        "-Habitacion numero:" + numero + "\n" +
+        "-Tipo" + tipo + "\n" +
+        "-Tiene de un precio: " + tarifaBase + "\n" +
+        "-Estado: " + estado;
          
     }
        
