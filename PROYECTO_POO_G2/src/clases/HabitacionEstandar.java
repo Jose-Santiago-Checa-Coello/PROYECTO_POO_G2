@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 public class HabitacionEstandar extends Habitacion {
     public HabitacionEstandar(int numero, 
             BigDecimal tarifaBase){
-        super(numero, "Estandar", tarifaBase);
+        super(numero, TipoHabitacion.ESTANDAR, tarifaBase);
     }
     
 }

@@ -11,12 +11,12 @@ import java.util.Objects;
  */
 public class Habitacion {
     private int numero;
-    private String tipo;
+    private TipoHabitacion tipo;
     private BigDecimal tarifaBase;
     private EstadoHabitacion estado;
     
     public Habitacion(int numero, 
-            String tipo, 
+            TipoHabitacion tipo, 
             BigDecimal tarifaBase) {
         this.numero= numero;
         this.estado= EstadoHabitacion.DISPONIBLE;
@@ -27,7 +27,7 @@ public class Habitacion {
     public int getNumero(){
         return numero; 
     }
-    public String getTipo(){
+    public TipoHabitacion getTipo(){
         return tipo;
     }
     public EstadoHabitacion getEstado(){

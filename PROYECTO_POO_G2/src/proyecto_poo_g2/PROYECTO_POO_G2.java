@@ -37,23 +37,35 @@ public class PROYECTO_POO_G2 {
             switch(opciones){
                 case 1:
                     miHotel.agregarHabitacion(crear_habitacion());
-                    System.out.println(miHotel.getHabitaciones());
                     break;
                 case 2:
                     miHotel.agregarCliente(crear_cliente());
-                    System.out.println(miHotel.getClientes());
                     break;
                 case 3:
                     presentacion_habitaciones();
                     break;
                 case 4:
-                    
+                    presentacion_clientes();
                     break;
                 case 5:
-                    
+                    System.out.println("Ingrese el numero de la habitacion: ");
+                    int n_habitacion = sc.nextInt();
+                    sc.nextLine();
+                    buscar_habitacion_numero(n_habitacion);
                     break;
                 case 6:
-                    
+                    System.out.println("Ingrese el tipo de habitacion que desea: ");
+                    String t_habitacion = sc.nextLine();
+                    TipoHabitacion tipo_buscado = TipoHabitacion.ESTANDAR;
+                    switch(t_habitacion){
+                        case "ESTANDAR":
+                            tipo_buscado = TipoHabitacion.ESTANDAR;
+                            break;
+                        case "SUITE":
+                            tipo_buscado = TipoHabitacion.SUITE;
+                            break;
+                    }
+                    buscar_habitacion_tipo(tipo_buscado);
                     break;
                 case 7:
                     
@@ -97,6 +109,7 @@ public class PROYECTO_POO_G2 {
         Cliente nuevo_cliente = new Cliente(cedula,nombre,telefono);
         return nuevo_cliente;
     }
+    
     public static clases.Habitacion crear_habitacion(){
         System.out.println("Ingrese el número de la nueva habitación: ");
         int numero_habitacion = sc.nextInt();
@@ -119,6 +132,7 @@ public class PROYECTO_POO_G2 {
                 System.out.println("La habitacion ingresada es de tipo SUITE, ingrese el recargo por esta habitacio");
                 BigDecimal recargo = sc.nextBigDecimal();
                 nueva_habitacion = new HabitacionSuite(numero_habitacion,tarifaBase,recargo);
+                break;
         }
         return nueva_habitacion;
     }
@@ -126,7 +140,7 @@ public class PROYECTO_POO_G2 {
     public static void presentacion_habitaciones(){
         Habitacion habitacion;
         int numero;
-        String tipo;
+        TipoHabitacion tipo;
         EstadoHabitacion estado;
         BigDecimal precio = new BigDecimal("0");
         List<Habitacion> habitaciones = miHotel.getHabitaciones();
@@ -134,19 +148,96 @@ public class PROYECTO_POO_G2 {
             habitacion = habitaciones.get(a);
             numero = habitacion.getNumero();
             tipo = habitacion.getTipo();
+            estado = habitacion.getEstado();
             if (habitacion instanceof HabitacionEstandar){
                 precio = habitacion.getTarifaBase();
             }else if (habitacion instanceof HabitacionSuite){
                 HabitacionSuite habitacionsuite = (HabitacionSuite) habitacion;
                 precio = habitacionsuite.calcularTarifaConRecargo();
             }
-            estado = habitacion.getEstado();
-            System.out.println("Habitacion "+(a+1)+" | Numero: "+numero+" | Tipo: "+tipo+" | Precio: "+precio);
+            System.out.println("| Numero: "+numero+" | Tipo: "+tipo+" | Precio: "+precio+ "| Estado: "+estado);
         }
         System.out.println("Presione enter para continuar...");
         sc.nextLine();
     }
     public static void presentacion_clientes(){
+        String cedula;
+        String nombre;
+        String telefono;
+        Cliente cliente;
+        List<Cliente> clientes = miHotel.getClientes();
+        for (int a=0; a<clientes.size() ;a+=1){
+            cliente = clientes.get(a);
+            cedula = cliente.getCedula();
+            nombre = cliente.getNombre();
+            telefono = cliente.getTelefono();
+            System.out.println("| Cedula: "+cedula+" | Nombre: "+nombre+" | Telefono: "+telefono);
+        }
+        System.out.println("Presione enter para continuar...");
+        sc.nextLine();
+    }
+    public static void buscar_habitacion_numero(int n_habitacion){
+        Habitacion habitacion;
+        int numero;
+        TipoHabitacion tipo;
+        EstadoHabitacion estado;
+        BigDecimal precio = new BigDecimal("0");
         
+        List<Habitacion> habitaciones = miHotel.getHabitaciones();
+        
+        for (int a=0; a<habitaciones.size() ;a+=1){
+            habitacion = habitaciones.get(a);
+            numero = habitacion.getNumero();
+            
+            if (numero == n_habitacion){   
+                tipo = habitacion.getTipo();
+                
+                if (habitacion instanceof HabitacionEstandar){
+                    precio = habitacion.getTarifaBase();
+                }else if (habitacion instanceof HabitacionSuite){
+                    HabitacionSuite habitacionsuite = (HabitacionSuite) habitacion;
+                    precio = habitacionsuite.calcularTarifaConRecargo();
+                }
+                
+                estado = habitacion.getEstado();
+                System.out.println("Habitacion Encontrada | Numero: "+numero+" | Tipo: "+tipo+" | Precio: "+precio+ "| Estado: "+estado);
+                System.out.println("Presione enter para continuar...");
+                sc.nextLine();
+                break;
+            }
+        }
+    }
+    
+    public static void buscar_habitacion_tipo(TipoHabitacion tipo_h){
+        Habitacion habitacion;
+        int numero;
+        TipoHabitacion tipo;
+        EstadoHabitacion estado;
+        BigDecimal precio = new BigDecimal("0");
+        
+        List<Habitacion> habitaciones = miHotel.getHabitaciones();
+        
+        for (int a=0; a<habitaciones.size() ;a+=1){
+            habitacion = habitaciones.get(a);
+            tipo = habitacion.getTipo();
+            
+            if (tipo == tipo_h){
+                numero = habitacion.getNumero();
+                
+                if (habitacion instanceof HabitacionEstandar){
+                    precio = habitacion.getTarifaBase();
+                    
+                }else if (habitacion instanceof HabitacionSuite){
+                    HabitacionSuite habitacionsuite = (HabitacionSuite) habitacion;
+                    precio = habitacionsuite.calcularTarifaConRecargo();
+                }
+                
+                estado = habitacion.getEstado();
+                
+                System.out.println("| Numero: "+numero+" | Tipo: "+tipo+" | Precio: "+precio+ "| Estado: "+estado);
+                System.out.println("Presione enter para continuar...");
+                sc.nextLine();
+            }
+        }
     }
 }

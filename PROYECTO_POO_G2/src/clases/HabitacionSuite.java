@@ -15,7 +15,7 @@ public class HabitacionSuite extends Habitacion{
     public HabitacionSuite(int numero, 
             BigDecimal tarifaBase, 
             BigDecimal recargo){
-        super(numero, "Suite", tarifaBase);
+        super(numero,TipoHabitacion.SUITE, tarifaBase);
         this.recargo= recargo;
     }
     public BigDecimal getRecargo(){
