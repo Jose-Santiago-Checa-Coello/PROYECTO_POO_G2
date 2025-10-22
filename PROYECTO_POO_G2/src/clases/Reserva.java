@@ -29,8 +29,8 @@ public class Reserva {
             this.entrada= entrada;
             this.estado= EstadoReserva.PENDIENTE;
             this.salida= salida;
-            this.total= calcularTotal();
             this.habitacion= habitacion;
+            this.total= calcularTotal();
     }
     public BigDecimal calcularTotal() {
 
@@ -56,23 +56,39 @@ public class Reserva {
     public void setEntrada(LocalDate entrada){
         this.entrada = entrada;
     }
+    
+    public LocalDate getEntrada(){
+        return entrada;
+    }
    
     public void setSalida(LocalDate salida){
         this.salida = salida;
     }
     
+    public LocalDate getSalida(){
+        return salida;
+    }
+    
+    public Cliente getCliente(){
+        return cliente;
+    }
+    
     public void setHabitacion(Habitacion habitacion){
         this.habitacion = habitacion;
+    }
+    
+    public Habitacion getHabitacion(){
+        return habitacion;
     }
    
     public String toString(){
         return "Codigo: "+codigo+
                 " | Cliente: "+cliente.getNombre()+
                 " | Habitacion: " + habitacion.getNumero()+
-                " | Entrada:"+entrada+
-                " | Salida:"+salida+
-                " | Estado"+estado+
-                " | Rotal:"+total;
+                " | Entrada: "+entrada+
+                " | Salida: "+salida+
+                " | Estado: "+estado+
+                " | Rotal: "+total;
     }
     public boolean equals(Object o){
         if (this == o)return true;
