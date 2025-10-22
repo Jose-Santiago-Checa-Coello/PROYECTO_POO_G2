@@ -66,14 +66,13 @@ public class Reserva {
     }
    
     public String toString(){
-        return "Reserva"+
-                "codigo:"+codigo+"\n"+
-                "cliente:" + cliente.getNombre()+"\n"+
-                "habitacion:" + habitacion.getNumero()+"\n"+
-                "entrada:" + entrada+"\n"+
-                "salida:" + salida +"\n"+
-                "estado" + estado +"\n"+
-                "total:" + total +"\n";
+        return "Codigo: "+codigo+
+                " | Cliente: "+cliente.getNombre()+
+                " | Habitacion: " + habitacion.getNumero()+
+                " | Entrada:"+entrada+
+                " | Salida:"+salida+
+                " | Estado"+estado+
+                " | Rotal:"+total;
     }
     public boolean equals(Object o){
         if (this == o)return true;
