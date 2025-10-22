@@ -28,7 +28,7 @@ public class Reserva {
             this.cliente= cliente;
             this.codigo= codigo;
             this.entrada= entrada;
-            this.estado= estado;
+            this.estado= EstadoReserva.PENDIENTE;
             this.salida= salida;
             this.total= calcularTotal();
             this.habitacion= habitacion;
@@ -49,7 +49,22 @@ public class Reserva {
            }
        }
    }
+    
+    public void setEstadoReserva(EstadoReserva estado){
+        this.estado = estado;
+    }
+    
+    public void setEntrada(LocalDate entrada){
+        this.entrada = entrada;
+    }
    
+    public void setSalida(LocalDate salida){
+        this.salida = salida;
+    }
+    
+    public void setHabitacion(Habitacion habitacion){
+        this.habitacion = habitacion;
+    }
    
     public String toString(){
         return "Reserva"+
