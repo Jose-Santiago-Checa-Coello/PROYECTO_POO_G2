@@ -12,8 +12,7 @@ import java.time.temporal.ChronoUnit;
  * @author HP
  */
 public class Reserva {
-    private static int contador =1;
-    
+    private static int contador = 1;
     private Cliente cliente;
     private int codigo;
     private Habitacion habitacion;
