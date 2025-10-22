@@ -21,6 +21,11 @@ public class HabitacionSuite extends Habitacion{
     public BigDecimal getRecargo(){
         return recargo;
     }
+    
+    public void setRecargo(){
+        this.recargo = recargo;
+    }
+    
     public BigDecimal calcularTarifaConRecargo(){
         //calculo del porcentaje en base a el recargo que se ingresa por ser
         //habitacion SUITE
@@ -31,6 +36,7 @@ public class HabitacionSuite extends Habitacion{
         BigDecimal total= tarifaBase.add(valortarifa);
         return total.setScale(2, RoundingMode.HALF_UP);
     }
+    
     public String toString (){
         return "Habitacion:" +"\n"+
         "numero" + getNumero() + "\n" + 

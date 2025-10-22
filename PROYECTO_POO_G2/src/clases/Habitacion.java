@@ -22,23 +22,36 @@ public class Habitacion {
         this.estado= EstadoHabitacion.DISPONIBLE;
         this.tipo= tipo;
         this.tarifaBase= tarifaBase;
-        
     }
+    
     public int getNumero(){
         return numero; 
     }
+    
+    public void setNumero(int numero){
+        this.numero = numero;
+    }
+    
     public TipoHabitacion getTipo(){
         return tipo;
     }
+    
     public EstadoHabitacion getEstado(){
         return estado;
     }
+    
     public BigDecimal getTarifaBase(){
         return tarifaBase;
     }
+    
+    public void setTarifaBase(String tarifaBase){
+        this.tarifaBase = new BigDecimal(tarifaBase);
+    }
+    
     public void setEstado(EstadoHabitacion estado){
         this.estado=estado;
     }
+    
     public String toString(){
         return 
         "-Habitacion numero:" + numero + "\n" +
