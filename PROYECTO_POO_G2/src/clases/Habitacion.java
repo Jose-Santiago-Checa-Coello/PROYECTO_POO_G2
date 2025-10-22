@@ -52,13 +52,8 @@ public class Habitacion {
         this.estado=estado;
     }
     
-    public String toString(){
-        return 
-        "-Habitacion numero:" + numero + "\n" +
-        "-Tipo" + tipo + "\n" +
-        "-Tiene de un precio: " + tarifaBase + "\n" +
-        "-Estado: " + estado;
-         
+    public String toString (){
+        return "| Numero: "+getNumero()+" | Tipo: "+getTipo()+" | Precio: "+getTarifaBase()+ "| Estado: "+getEstado();
     }
        
     

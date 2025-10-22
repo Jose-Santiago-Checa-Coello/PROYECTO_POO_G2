@@ -41,11 +41,7 @@ public class Cliente {
     }
     
     public String toString(){
-        return 
-        "-Cliente" + "\n" +
-        "-Nombre:"+ nombre+ "\n" + 
-        "-Cedula:" + cedula+ "\n" +
-        "-Telefono " + telefono;
+        return "| Cedula: "+cedula+" | Nombre: "+nombre+" | Telefono: "+telefono;
          
     }
     
