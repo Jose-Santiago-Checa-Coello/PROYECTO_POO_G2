@@ -6,10 +6,13 @@ import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.List;
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class PROYECTO_POO_G2 {
     static Scanner sc = new Scanner(System.in);
     static Hotel miHotel = new Hotel();
+    static DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     
     public static void main(String[] args) {
         
@@ -26,7 +29,7 @@ public class PROYECTO_POO_G2 {
             System.out.println("8.Listar reservas de un cliente");
             System.out.println("9.Consultar habitaciones disponibles entre fechas");
             System.out.println("10.Calcular ingresos entre fechas");
-            System.out.println("11.Calcular ingresos entre fechas");
+            System.out.println("11.Emitir factura de una reserva (por id) ");
             System.out.println("12.Marcar habitación en mantenimiento/disponible");
             System.out.println("13.Salir");
             
@@ -77,13 +80,59 @@ public class PROYECTO_POO_G2 {
                     
                     break;
                 case 10:
-               
+                    
+                    System.out.println("Ingrese la fecha de inicio en el formato (dd/MM/yyyy): ");
+                    String fechainicio= sc.nextLine();
+                    LocalDate Ld_fechainicio = null;
+                    LocalDate Ld_fechafin = null;
+
+                    try {
+                        Ld_fechainicio = LocalDate.parse(fechainicio, formato);
+                    } catch (Exception e) {
+                        System.out.println("Formato inválido. Usa dd/MM/yyyy (ej. 21/10/2025)");
+                        break;
+                    }
+                    System.out.println("Ingrese la fecha de fin en el formato (dd/MM/yyyy): ");
+                    String fechafin= sc.nextLine();
+                    try {
+                        Ld_fechafin = LocalDate.parse(fechafin, formato);
+                    } catch (Exception e) {
+                        System.out.println("Formato inválido. Usa dd/MM/yyyy (ej. 21/10/2025)");
+                        break;
+                    }
+                    int cantidadreservas = miHotel.getIngresosPorFecha(Ld_fechainicio, Ld_fechafin);
+                    System.out.println("Ingresos entre fechas " + Ld_fechainicio + " - "+ Ld_fechafin + ": "
+                    + cantidadreservas);
+
                     break;
                 case 11:
                     
                     break;
                 case 12:
-                    
+                    System.out.println("Opcion que permite marcar en MANTENIMIENTO o DISPONIBLE"
+                            + "a una habitacion: ");
+                    System.out.println("Ingrese el numero de la habitacion: ");
+                    String num_habitacion = sc.nextLine();
+                    System.out.println("Ingrese el estado a marcar en la habitacion ingresada: ");
+                    String est_marcar = sc.nextLine();
+                    EstadoHabitacion est_habitacion = EstadoHabitacion.DISPONIBLE;
+                    boolean marcar=false;
+                    switch(est_marcar){
+                        case "MANTENIMIENTO":
+                            est_habitacion = EstadoHabitacion.MANTENIMIENTO;
+                            marcar=true;
+                            break;
+                        case "DISPONIBLE":
+                            est_habitacion = EstadoHabitacion.DISPONIBLE;
+                            marcar=true;
+                            break;       
+                    }
+                    if (marcar==true){
+                        String resultado = miHotel.marcarHabitacion(Integer.parseInt(num_habitacion), est_habitacion);
+                        System.out.println(resultado);
+                    }else {
+                        System.out.println("Estado Invalido");
+                    }
                     break;
                 case 13:
                     

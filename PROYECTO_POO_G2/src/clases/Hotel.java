@@ -5,6 +5,8 @@
 package clases;
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDate;
+
 /**
  *
  * @author HP
@@ -34,5 +36,36 @@ public class Hotel {
     public void agregarReserva(Reserva r){
         reservas.add(r);
     }
-    
+    public int getIngresosPorFecha(LocalDate fechainicio, LocalDate fechafin){
+        int contadorfechas=0;
+        for (Reserva a: reservas ){
+            if (a.getEntrada().isAfter(fechainicio) && a.getEntrada().isBefore(fechafin)){
+                contadorfechas++;   
+            }
+        }
+        return contadorfechas;
+    }
+    public String marcarHabitacion(int numero, EstadoHabitacion estado){ 
+        boolean h_encontrada= false;
+        String mensaje= "";
+        for (Habitacion h: habitaciones){
+            if ((h.getNumero()== numero)){
+                h_encontrada=true;
+                switch(estado){
+                        case MANTENIMIENTO:
+                            h.setEstado(EstadoHabitacion.MANTENIMIENTO);
+                            mensaje= "La habitacion cambio a estado MANTENIMIENTO";
+                            break;
+                        case DISPONIBLE:
+                            h.setEstado(EstadoHabitacion.DISPONIBLE);
+                            mensaje= "La habitacion cambio a estado DISPONIBLE";
+                            break;
+                    }
+            }
+        } 
+        if (h_encontrada==false){
+            mensaje= "Habitacion no encontrada";
+        }
+        return mensaje;
+    }
 }

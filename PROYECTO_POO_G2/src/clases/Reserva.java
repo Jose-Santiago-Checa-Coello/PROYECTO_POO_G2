@@ -48,7 +48,9 @@ public class Reserva {
            }
        }
    }
-    
+    public LocalDate getEntrada(){
+        return entrada;
+    }
     public void setEstadoReserva(EstadoReserva estado){
         this.estado = estado;
     }
