@@ -40,6 +40,7 @@ public class Habitacion {
         return estado;
     }
     
+   
     public BigDecimal getTarifaBase(){
         return tarifaBase;
     }
@@ -55,6 +56,7 @@ public class Habitacion {
     public String toString (){
         return "| Numero: "+getNumero()+" | Tipo: "+getTipo()+" | Precio: "+getTarifaBase()+ "| Estado: "+getEstado();
     }
+    
        
     
     }
