@@ -79,28 +79,16 @@ public class Reserva {
         this.entrada = entrada;
     }
     
-    public LocalDate getEntrada(){
-        return entrada;
-    }
-   
+
     public void setSalida(LocalDate salida){
         this.salida = salida;
     }
-    
-    public LocalDate getSalida(){
-        return salida;
-    }
-    
-    public Cliente getCliente(){
-        return cliente;
-    }
-    
+ 
+
     public void setHabitacion(Habitacion habitacion){
         this.habitacion = habitacion;
     }
-    
-    public Habitacion getHabitacion(){
-        return habitacion;
+
     public long noches() {
         long dias = ChronoUnit.DAYS.between(entrada, salida);
         return Math.max(dias, 0);
