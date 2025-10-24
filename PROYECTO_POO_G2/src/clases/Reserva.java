@@ -51,6 +51,26 @@ public class Reserva {
     public LocalDate getEntrada(){
         return entrada;
     }
+    public EstadoReserva getEstadoReserva(){
+        return estado;         
+    }
+    public Cliente getCliente(){
+        return cliente;
+    }
+    public Habitacion getHabitacion(){
+        return habitacion;
+    }
+    public BigDecimal getTotal(){
+        
+        return total;
+    }
+    public LocalDate getSalida(){
+        return salida;
+    }
+    public int getCodigo(){
+        return codigo;
+    }
+ 
     public void setEstadoReserva(EstadoReserva estado){
         this.estado = estado;
     }
@@ -65,6 +85,10 @@ public class Reserva {
     
     public void setHabitacion(Habitacion habitacion){
         this.habitacion = habitacion;
+    }
+    public long noches() {
+        long dias = ChronoUnit.DAYS.between(entrada, salida);
+        return Math.max(dias, 0);
     }
    
     public String toString(){

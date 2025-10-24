@@ -4,14 +4,11 @@
  */
 package clases;
 import java.math.BigDecimal;
-/**
- *
- * @author HP
- */
+
 public class HabitacionEstandar extends Habitacion {
     public HabitacionEstandar(int numero, 
             BigDecimal tarifaBase){
         super(numero, TipoHabitacion.ESTANDAR, tarifaBase);
     }
-    
+
 }

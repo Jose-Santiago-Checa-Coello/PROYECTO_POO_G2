@@ -106,7 +106,21 @@ public class PROYECTO_POO_G2 {
 
                     break;
                 case 11:
-                    
+                    System.out.println("Ingrese el ID de reserva: ");
+                    int codigo = Integer.parseInt(sc.nextLine());
+                    Reserva r = miHotel.buscarReservaPorId(codigo);
+                    if (r== null) {
+                        System.out.println("Reserva no encontrada");
+                        return;
+                    }
+                    if (r.getEstadoReserva()!= EstadoReserva.CONFIRMADA && r.getEstadoReserva()
+                            != EstadoReserva.FINALIZADA){
+                        System.out.println("Solo se emite factura para reservas CONFIRMADAS o FINALIZADAS");
+                        return;
+                    }
+                    Factura f = new Factura(r);
+                    System.out.println(f.generarTexto());
+      
                     break;
                 case 12:
                     System.out.println("Opcion que permite marcar en MANTENIMIENTO o DISPONIBLE"

@@ -40,6 +40,7 @@ public class Habitacion {
         return estado;
     }
     
+   
     public BigDecimal getTarifaBase(){
         return tarifaBase;
     }
@@ -60,6 +61,7 @@ public class Habitacion {
         "-Estado: " + estado;
          
     }
+    
        
     
     }

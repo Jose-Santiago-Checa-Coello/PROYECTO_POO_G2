@@ -68,4 +68,12 @@ public class Hotel {
         }
         return mensaje;
     }
+    public Reserva buscarReservaPorId(int codigo){
+        for (Reserva r : reservas) {
+            if (r.getCodigo()==codigo){
+                return r;
+            } 
+        }
+        return null;
+    }
 }
