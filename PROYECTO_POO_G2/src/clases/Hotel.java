@@ -6,6 +6,8 @@ package clases;
 import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDate;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /**
  *
@@ -28,22 +30,47 @@ public class Hotel {
         return reservas;
     }
     public void agregarHabitacion(Habitacion h){
-        habitaciones.add(h);
+        if (!habitaciones.contains(h) ) habitaciones.add(h);
     }
     public void agregarCliente(Cliente c){
-        clientes.add(c);
+        if (!clientes.contains(c) )clientes.add(c);
     }
     public void agregarReserva(Reserva r){
         reservas.add(r);
     }
-    public int getIngresosPorFecha(LocalDate fechainicio, LocalDate fechafin){
-        int contadorfechas=0;
+    public Reserva crearReserva(Cliente cliente, Habitacion habitacion, LocalDate entrada, LocalDate salida)
+            throws FechasInvalidasException, HabitacionNoDisponibleException {
+        
+       if (!entrada.isBefore(salida)){
+           throw new FechasInvalidasException("La fecha de entrada debe seranterior a la fecha de salida");
+       }
+       if (habitacion.getEstado() != EstadoHabitacion.DISPONIBLE) {
+            throw new HabitacionNoDisponibleException("La habitación no está disponible actualmente.");
+       }
+       for (Reserva r: reservas) {
+           if (r.getHabitacion().equals(habitacion)&&
+                   !(salida.isBefore(r.getEntrada())|| entrada.isAfter(r.getSalida()))){
+               
+           }
+       }
+       int nuevoCodigo= reservas.size()+1;
+       Reserva nueva = new Reserva(cliente, habitacion, entrada, salida);
+       nueva.confirmar();
+       reservas.add(nueva);
+       habitacion.setEstado(EstadoHabitacion.OCUPADA);
+       
+       return nueva;
+    }
+    public int getIngresosPorFecha(LocalDate fechainicio,
+            LocalDate fechafin){
+        int contador=0;
+    
         for (Reserva a: reservas ){
-            if (a.getEntrada().isAfter(fechainicio) && a.getEntrada().isBefore(fechafin)){
-                contadorfechas++;   
-            }
+            if ((a.getEntrada().isAfter(fechainicio) || a.getEntrada().isEqual(fechafin))&&
+                (a.getSalida().isBefore(fechafin)|| a.getSalida().isEqual(fechafin))); 
+            contador++;
         }
-        return contadorfechas;
+    return contador;
     }
     public String marcarHabitacion(int numero, EstadoHabitacion estado){ 
         boolean h_encontrada= false;
@@ -60,10 +87,15 @@ public class Hotel {
                             h.setEstado(EstadoHabitacion.DISPONIBLE);
                             mensaje= "La habitacion cambio a estado DISPONIBLE";
                             break;
+                        case OCUPADA:
+                            h.setEstado(EstadoHabitacion.OCUPADA);
+                            mensaje= "La habitacion cambio a estado OCUPADA";
+                            break;
+                            
                     }
             }
         } 
-        if (h_encontrada==false){
+        if (!h_encontrada){
             mensaje= "Habitacion no encontrada";
         }
         return mensaje;
@@ -77,3 +109,4 @@ public class Hotel {
         return null;
     }
 }
+

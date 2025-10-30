@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package clases;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
@@ -22,7 +23,12 @@ public class Reserva {
     private LocalDate salida;
     
     public Reserva(Cliente cliente, Habitacion habitacion,
-            LocalDate entrada, LocalDate salida){
+            LocalDate entrada, LocalDate salida)
+            throws FechasInvalidasException {
+        if (!entrada.isBefore(salida)){
+            throw new FechasInvalidasException ("La fecha de entrada debe ser anterior a la fecha de salida");
+        }
+                
             this.codigo = contador++;
             this.cliente= cliente;
             this.codigo= codigo;
@@ -40,7 +46,7 @@ public class Reserva {
        } else {
            if (habitacion instanceof HabitacionSuite) {
                HabitacionSuite suite = (HabitacionSuite) habitacion;
-               BigDecimal tarifaConRecargo = suite.calcularTarifaConRecargo();
+               BigDecimal tarifaConRecargo = suite.calcularTarifaBase();
                return tarifaConRecargo.multiply(BigDecimal.valueOf(noches));
            } else {
                BigDecimal tarifaBase = habitacion.getTarifaBase();
@@ -93,15 +99,21 @@ public class Reserva {
         long dias = ChronoUnit.DAYS.between(entrada, salida);
         return Math.max(dias, 0);
     }
+    public void confirmar(){
+        this.estado= EstadoReserva.CONFIRMADA;
+    }
+    public void cancelar(){
+        this.estado= EstadoReserva.CANCELADA;
+    }
    
     public String toString(){
-        return "Codigo: "+codigo+
+        return  "Reserva ID: "+codigo+
                 " | Cliente: "+cliente.getNombre()+
                 " | Habitacion: " + habitacion.getNumero()+
                 " | Entrada: "+entrada+
                 " | Salida: "+salida+
                 " | Estado: "+estado+
-                " | Rotal: "+total;
+                " |Total: $"+total;
     }
     public boolean equals(Object o){
         if (this == o)return true;
