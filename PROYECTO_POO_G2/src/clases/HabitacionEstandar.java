@@ -10,5 +10,8 @@ public class HabitacionEstandar extends Habitacion {
             BigDecimal tarifaBase){
         super(numero, TipoHabitacion.ESTANDAR, tarifaBase);
     }
+    public BigDecimal calcularTarifaBase(){
+        return getTarifaBase();
+    }
 
 }

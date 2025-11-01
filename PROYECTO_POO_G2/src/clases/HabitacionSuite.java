@@ -25,20 +25,14 @@ public class HabitacionSuite extends Habitacion{
     public void setRecargo(){
         this.recargo = recargo;
     }
-    
-    public BigDecimal calcularTarifaConRecargo(){
-        //calculo del porcentaje en base a el recargo que se ingresa por ser
-        //habitacion SUITE
-        BigDecimal porcentaje=recargo.divide(BigDecimal.valueOf(100));
-        //calculo del total
-        BigDecimal tarifaBase = getTarifaBase();
-        BigDecimal valortarifa = tarifaBase.multiply(porcentaje);
-        BigDecimal total= tarifaBase.add(valortarifa);
-        return total.setScale(2, RoundingMode.HALF_UP);
+
+    public BigDecimal calcularTarifaBase(){
+        return getTarifaBase().multiply(new BigDecimal("2.0"))
+                .setScale(2, java.math.RoundingMode.HALF_UP);
     }
     
     public String toString (){
-        return "| Numero: "+getNumero()+" | Tipo: "+getTipo()+" | Precio: "+calcularTarifaConRecargo()+ "| Estado: "+getEstado();
+        return "|Habitación N°:" +getNumero()+" | Tipo: "+getTipo()+" | Precio: "+calcularTarifaBase()+ "| Estado: "+getEstado();
     }
 }
         

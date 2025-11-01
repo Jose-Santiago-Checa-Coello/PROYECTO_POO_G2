@@ -40,20 +40,19 @@ public class Cliente {
         this.telefono = telefono;
     }
     
-    public String toString(){
-        return "| Cedula: "+cedula+" | Nombre: "+nombre+" | Telefono: "+telefono;
-         
-    }
-    
     public boolean equals(Object o){
         if (this == o)return true;
         if(!(o instanceof Cliente))return false;
-        Cliente cliente=(Cliente)o;
-        return cedula.equals(cliente.cedula);
+        Cliente otro=(Cliente)o;
+        return cedula.equals(otro.cedula);
         
     }
     public int hashCode(){
         return Objects.hash(cedula);
+    }
+    public String toString(){
+        return "| Cedula: "+cedula+" | Nombre: "+nombre+" | Telefono: "+telefono;
+         
     }
    
 }
