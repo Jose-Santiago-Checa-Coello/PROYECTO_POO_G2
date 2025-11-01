@@ -6,6 +6,7 @@ package clases;
 
 import java.math.BigDecimal;
 import java.time.format.DateTimeFormatter;
+import java.math.RoundingMode;
 
 public class Factura {
     private BigDecimal porcentajeIva;
@@ -13,13 +14,18 @@ public class Factura {
     
     public Factura(Reserva reserva){
         this.reserva=reserva;
-        this.porcentajeIva= new BigDecimal(15);
+        this.porcentajeIva= new BigDecimal("0.15");
     }
     public BigDecimal getImpuestoPorcentaje(){
         return porcentajeIva;
     }
     public String generarTexto(){
         DateTimeFormatter f= DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        BigDecimal subtotal= reserva.getTotal();
+        BigDecimal impuesto= subtotal.multiply(porcentajeIva).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal totalConIva=subtotal.add(impuesto).setScale(2, RoundingMode.HALF_UP);
+        
+        
         String texto= "========== FACTURA ==========\n" +
                    "ID Reserva: " + reserva.getCodigo() + "\n" +
                    "Cliente: " + reserva.getCliente().getNombre() +
@@ -29,11 +35,11 @@ public class Factura {
                    "Entrada: " + reserva.getEntrada().format(f) + "\n" +
                    "Salida: " + reserva.getSalida().format(f) + "\n" +
                    "Noches: " + reserva.noches() + "\n" +
-                   "Tarifa por noche: " + reserva.getHabitacion().getTarifaBase() + "\n" +
-                   "Subtotal: " +reserva.getTotal()+ "\n" +
-                   "Impuesto: " + porcentajeIva.multiply(new BigDecimal("100")).setScale(2) + "%\n" +
+                   "Tarifa por noche: " + reserva.getHabitacion().getTarifaBase().setScale(2, RoundingMode.HALF_UP) + "\n" +
+                   "Subtotal: " +subtotal.setScale(2, RoundingMode.HALF_UP) + "\n" +
+                   "Impuesto: " + porcentajeIva.multiply(new BigDecimal("100")).setScale(0) + "%): $" + impuesto + "\n" +
                    "-------------------------------\n" +
-                   "TOTAL: " + reserva.getTotal().multiply(porcentajeIva) + "\n" +
+                   "TOTAL: " + totalConIva + "\n" +
                    "==============================\n"; 
         return texto;
     }

@@ -9,7 +9,7 @@ import java.util.Objects;
  *
  * @author HP
  */
-public class Habitacion {
+public abstract class Habitacion {
     private int numero;
     private TipoHabitacion tipo;
     private BigDecimal tarifaBase;
@@ -52,14 +52,25 @@ public class Habitacion {
     public void setEstado(EstadoHabitacion estado){
         this.estado=estado;
     }
+    public abstract BigDecimal calcularTarifaBase();
     
+    
+    public boolean equals (Object o){
+        if (this == o) return true;
+        if (!(o instanceof Habitacion)) return false;
+        Habitacion otra = (Habitacion) o;
+        return numero == otra.numero; 
+    }
+    public int hashCode(){
+        return Objects.hash(numero);
+    }
     public String toString (){
-        return "| Numero: "+getNumero()+" | Tipo: "+getTipo()+" | Precio: "+getTarifaBase()+ "| Estado: "+getEstado();
+        return "| Habitacion N°: "+getNumero()+" | Tipo: "+getTipo()+" | Precio: "+getTarifaBase()+ "| Estado: "+getEstado();
     }
     
-       
+}   
     
-    }
+
     
     
     
