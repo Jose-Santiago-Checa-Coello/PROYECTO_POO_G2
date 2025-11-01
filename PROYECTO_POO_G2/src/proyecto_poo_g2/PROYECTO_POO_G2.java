@@ -24,8 +24,7 @@ public class PROYECTO_POO_G2 {
         miHotel.agregarCliente(new Cliente("0940315229","Juan Pérez", "0102030405"));
         miHotel.agregarCliente(new Cliente("0919303248","María López", "1122334455"));
         miHotel.agregarCliente(new Cliente("1203583107","Carlos Ruiz", "5566778899"));
-        
-        int opciones;
+        int opciones = -1;
         do{
             
             System.out.println("------RESERVACIONES DE HOTEL------");
@@ -44,9 +43,19 @@ public class PROYECTO_POO_G2 {
             System.out.println("13.Salir");
             System.out.println("==============================");
             System.out.print("Seleccione una opción: ");
-            opciones = Integer.parseInt(sc.nextLine());
-            System.out.println();
             
+            try {
+                System.out.print("Seleccione una opción: ");
+                String input = sc.nextLine().trim();
+                if (input.isEmpty()) {
+                    System.out.println("No ingresó ninguna opción. Intente nuevamente.");
+                    continue;
+                }
+                opciones = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Debe ingresar un número válido.");
+                continue;
+            }
             switch(opciones){
                 case 1:
                     miHotel.agregarHabitacion(crear_habitacion());
@@ -154,18 +163,22 @@ public class PROYECTO_POO_G2 {
                     break;
                 case 11:
                     System.out.println("Ingrese el ID de reserva: ");
-                    int codigo = Integer.parseInt(sc.nextLine());
-                    Reserva r = miHotel.buscarReservaPorId(codigo);
-                    if (r== null) {
-                        System.out.println("Reserva no encontrada");
-                    } else {
-                        if (r.getEstadoReserva()!= EstadoReserva.CONFIRMADA && r.getEstadoReserva()
-                                != EstadoReserva.FINALIZADA){
-                            System.out.println("Solo se emite factura para reservas CONFIRMADAS o FINALIZADAS");
+                    try {
+                        int codigo = Integer.parseInt(sc.nextLine());
+                        Reserva r = miHotel.buscarReservaPorId(codigo);
+                        if (r== null) {
+                            System.out.println("Reserva no encontrada");
                         } else {
-                            Factura f = new Factura(r);
-                            System.out.println(f.generarTexto());
+                            if (r.getEstadoReserva()!= EstadoReserva.CONFIRMADA && r.getEstadoReserva()
+                                    != EstadoReserva.FINALIZADA){
+                                System.out.println("Solo se emite factura para reservas CONFIRMADAS o FINALIZADAS");
+                            } else {
+                                Factura f = new Factura(r);
+                                System.out.println(f.generarTexto());
+                            }
                         }
+                    } catch (NumberFormatException e){
+                        System.out.println("El ID de la reserva debe ser un número entero.");
                     }
                     break;
                 case 12:
