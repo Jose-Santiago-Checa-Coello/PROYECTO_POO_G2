@@ -23,11 +23,7 @@ public class Reserva {
     private LocalDate salida;
     
     public Reserva(Cliente cliente, Habitacion habitacion,
-            LocalDate entrada, LocalDate salida)
-            throws FechasInvalidasException {
-        if (!entrada.isBefore(salida)){
-            throw new FechasInvalidasException ("La fecha de entrada debe ser anterior a la fecha de salida");
-        }
+            LocalDate entrada, LocalDate salida){
                 
             this.codigo = contador++;
             this.cliente= cliente;

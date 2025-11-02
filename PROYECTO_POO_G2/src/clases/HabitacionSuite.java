@@ -27,12 +27,11 @@ public class HabitacionSuite extends Habitacion{
     }
 
     public BigDecimal calcularTarifaBase(){
-        return getTarifaBase().multiply(new BigDecimal("2.0"))
-                .setScale(2, java.math.RoundingMode.HALF_UP);
+        return getTarifaBase().add(getTarifaBase().multiply(recargo.divide(new BigDecimal("100")))).setScale(2, RoundingMode.HALF_UP);
     }
     
     public String toString (){
-        return "|Habitación N°:" +getNumero()+" | Tipo: "+getTipo()+" | Precio: "+calcularTarifaBase()+ "| Estado: "+getEstado();
+        return "| Habitación N°:" +getNumero()+" | Tipo: "+getTipo()+" | Precio: "+calcularTarifaBase()+ "| Estado: "+getEstado();
     }
 }
         
