@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package clases;
+import excepciones.HabitacionNoDisponibleException;
+import excepciones.FechasInvalidasException;
 import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDate;
@@ -38,7 +40,7 @@ public class Hotel {
     public void agregarReserva(Reserva r){
         reservas.add(r);
     }
-    public Reserva crearReserva(Cliente cliente, Habitacion habitacion, LocalDate entrada, LocalDate salida)
+    /*public Reserva crearReserva(Cliente cliente, Habitacion habitacion, LocalDate entrada, LocalDate salida)
             throws FechasInvalidasException, HabitacionNoDisponibleException {
         
        if (!entrada.isBefore(salida)){
@@ -60,7 +62,7 @@ public class Hotel {
        habitacion.setEstado(EstadoHabitacion.OCUPADA);
        
        return nueva;
-    }
+    }*/
     public int getIngresosPorFecha(LocalDate fechainicio,
             LocalDate fechafin){
         int contador=0;
