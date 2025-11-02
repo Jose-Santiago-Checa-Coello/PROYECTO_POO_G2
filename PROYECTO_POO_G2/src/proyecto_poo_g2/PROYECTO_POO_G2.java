@@ -7,14 +7,20 @@ import java.util.List;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.InputMismatchException;
 
 public class PROYECTO_POO_G2 {
     private static Scanner sc = new Scanner(System.in);
     private static Hotel miHotel = new Hotel();
     private static DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static String formato_cedula = "09\\d{8}";
+    private static String formato_telefono = "09\\d{8}";
+    
+    //___________________________________MAIN___________________________________________
     
     public static void main(String[] args) {
-        //datos
+        //___________________________________Datos de prueba___________________________________________
         miHotel.agregarHabitacion(new HabitacionEstandar(101, new BigDecimal("50.00")));
         miHotel.agregarHabitacion(new HabitacionEstandar(102, new BigDecimal("55.00")));
         miHotel.agregarHabitacion(new HabitacionSuite(201, new BigDecimal("90.00"), new BigDecimal("30.00")));
@@ -25,7 +31,9 @@ public class PROYECTO_POO_G2 {
         miHotel.agregarCliente(new Cliente("0919303248","María López", "1122334455"));
         miHotel.agregarCliente(new Cliente("1203583107","Carlos Ruiz", "5566778899"));
         int opciones = -1;
+        
         do{
+            //___________________________________Menú___________________________________________
             
             System.out.println("------RESERVACIONES DE HOTEL------");
             System.out.println("1.Registrar Habitación");
@@ -44,6 +52,7 @@ public class PROYECTO_POO_G2 {
             System.out.println("==============================");
             System.out.print("Seleccione una opción: ");
             
+            //_______________________________Excepción para opcion incorrecta___________________________________________
             try {
                 System.out.print("Seleccione una opción: ");
                 String input = sc.nextLine().trim();
@@ -56,28 +65,60 @@ public class PROYECTO_POO_G2 {
                 System.out.println("Debe ingresar un número válido.");
                 continue;
             }
+            
+            //_______________________________Lógica del menú________________________________________
+            
+            
             switch(opciones){
                 case 1:
+                    //_________________________Menu crear habitación_________________________________
+                    
                     miHotel.agregarHabitacion(crear_habitacion());
                     System.out.println("Habitacion registrada correctamente.\n");
+                    System.out.println("Presione enter para continuar...");
+                    sc.nextLine();
                     break;
+                
                 case 2:
+                    //_________________________Menu crear cliente_________________________________
+                    
                     miHotel.agregarCliente(crear_cliente());
                     System.out.println("Cliente registrada correctamente.\n");
+                    System.out.println("Presione enter para continuar...");
+                    sc.nextLine();
                     break;
+                
                 case 3:
+                    //_________________________Menu presentar habitacion_______________________________
+                    
                     presentacion_habitaciones();
                     break;
+                
                 case 4:
+                    //_________________________Menu presentar clientes_________________________________
+                    
                     presentacion_clientes();
                     break;
+                
                 case 5:
+                    //_________________________Menu buscar habitacion por numero_________________________________
+                    
                     System.out.println("Ingrese el numero de la habitacion: ");
-                    int n_habitacion = sc.nextInt();
-                    sc.nextLine();
-                    buscar_habitacion_numero(n_habitacion);
+                    int n_habitacion = 0;
+                    do{
+                        String hab = sc.nextLine();
+                        try{
+                            n_habitacion = Integer.parseInt(hab);
+                            buscar_habitacion_numero(n_habitacion);
+                        }catch(NumberFormatException e){
+                            System.out.print("+Ingrese un valor válido: ");
+                        }
+                    }while(n_habitacion==0);
                     break;
+                
                 case 6:
+                    //_________________________Menu buscar habitacion por tipo_________________________________
+                    
                     System.out.println("Ingrese el tipo de habitacion que desea: ");
                     String t_habitacion = sc.nextLine().toUpperCase();
                     TipoHabitacion tipo_buscado;
@@ -88,37 +129,35 @@ public class PROYECTO_POO_G2 {
                     }
                     buscar_habitacion_tipo(tipo_buscado);
                     break;
+                
                 case 7:
-                    try {
-                        Reserva nueva = crear_reserva();
-                        miHotel.agregarReserva(nueva);
-                        System.out.println("Reserva creada exitosamente: "+nueva);
-                    } catch (FechasInvalidasException | HabitacionNoDisponibleException | ClienteNoEncontradoException e){
-                        System.out.println("Error: "+e.getMessage());
-                    } catch (Exception e){
-                        System.out.println("Error inesperado: "+e.getMessage());
-                    }
+                    //_________________________Menu crear reserva_________________________________
+                    
+                    Reserva nueva = crear_reserva();
+                    miHotel.agregarReserva(nueva);
+                    System.out.println("Reserva creada exitosamente: "+nueva);
+                    
                     break;
+                    
                 case 8:
+                    //_________________________Menu presentar reserva_________________________________
+                    
                     presentacion_reservas();
                     break;
+                    
                 case 9:
+                    //__________________Menu consultar habitaciones diponibles entre fechas____________________
+                    
                     LocalDate fecha1;
                     LocalDate fecha2;
                 try {   
                     System.out.println("Ingrese la fecha de inicio en formato DD/MM/AAAA");
                     String inicio = sc.nextLine();
-                    int dia_inicio = Integer.parseInt(inicio.substring(0, 2));
-                    int mes_inicio = Integer.parseInt(inicio.substring(3, 5));
-                    int año_inicio = Integer.parseInt(inicio.substring(6));
-                    fecha1 = LocalDate.of(año_inicio,mes_inicio,dia_inicio);
+                    fecha1 = LocalDate.parse(inicio,formato);
                     
                     System.out.println("Ingrese la fecha de fin en formato DD/MM/AAAA");
                     String fin = sc.nextLine();
-                    int dia_fin = Integer.parseInt(fin.substring(0, 2));
-                    int mes_fin = Integer.parseInt(fin.substring(3, 5));
-                    int año_fin = Integer.parseInt(fin.substring(6));
-                    fecha2 = LocalDate.of(año_fin,mes_fin,dia_fin);
+                    fecha2 = LocalDate.parse(fin,formato);
                     
                     if (!fecha2.isAfter(fecha1)){
                         System.out.println("La fecha de salida debe ser posterior a la de entrada ");
@@ -132,6 +171,8 @@ public class PROYECTO_POO_G2 {
                 break;
             
                 case 10:
+                    //_________________________Menu calcular ingresos entre fechas_________________________________
+                    
                     
                     System.out.println("Ingrese la fecha de inicio en el formato (dd/MM/yyyy): ");
                     String fechainicio= sc.nextLine();
@@ -161,7 +202,10 @@ public class PROYECTO_POO_G2 {
                     + cantidadreservas);
 
                     break;
+                
                 case 11:
+                    //_________________________Emitir factura de una reserva (por ID)_________________________________
+                    
                     System.out.println("Ingrese el ID de reserva: ");
                     try {
                         int codigo = Integer.parseInt(sc.nextLine());
@@ -181,7 +225,10 @@ public class PROYECTO_POO_G2 {
                         System.out.println("El ID de la reserva debe ser un número entero.");
                     }
                     break;
+                
                 case 12:
+                    //______________________Marcar habitacion en mantenimiento/disponible______________________________
+                    
                     System.out.println("Opcion que permite marcar en MANTENIMIENTO o DISPONIBLE"
                             + "a una habitacion: ");
                     System.out.println("Ingrese el numero de la habitacion: ");
@@ -216,28 +263,63 @@ public class PROYECTO_POO_G2 {
                     }
                         break;
                 case 13:
+                    //_________________________Salir_________________________________
+                    
                     System.out.println("Saliendo del sistema.");
                     break;
+                
                 default:
+                    //_________________________Excepcion opcion invalida________________________
+                    
                     System.out.println("Opción inválida");
                     break;
             }
         } while (opciones != 13);
                 
     }
+    
+    
+    //___________________________________Creacion del cliente___________________________________________
+    
+    
     public static Cliente crear_cliente(){
-        System.out.println("Ingrese el número de cédula del cliente: ");
-        String cedula = sc.nextLine();
+        String cedula = null;
+        do{
+            System.out.print("Ingrese el número de cédula del cliente: ");
+            cedula = sc.nextLine();
+            if (!cedula.matches(formato_cedula)){
+                System.out.println("+Ingrese un número de cédula válido");
+                cedula = null;
+            }
+            for (Cliente cliente : miHotel.getClientes()){
+                if(cliente.getCedula().equals(cedula)){
+                    System.out.println("+Número de cédula en uso");
+                    cedula = null;
+                }
+            }
+        }while(cedula==null);
         
-        System.out.println("Ingrese el nombre completo del cliente: ");
+        System.out.print("Ingrese el nombre completo del cliente: ");
         String nombre = sc.nextLine();
         
-        System.out.println("Ingrese el número de teléfono del cliente: ");
-        String telefono = sc.nextLine();
+        
+        String telefono = null;
+        do{
+            System.out.print("Ingrese el número de telefono del cliente: ");
+            telefono = sc.nextLine();
+            if (!telefono.matches(formato_telefono)){
+                System.out.println("+Ingrese un número de teléfono válido");
+                telefono = null;
+            }
+        }while(telefono==null);
         
         Cliente nuevo_cliente = new Cliente(cedula,nombre,telefono);
         return nuevo_cliente;
     }
+    
+    
+    //___________________________________Creacion de una habitacion___________________________________________
+    
     
     public static Habitacion crear_habitacion(){
         System.out.println("Ingrese el número de la nueva habitación: ");
@@ -266,6 +348,10 @@ public class PROYECTO_POO_G2 {
         return nueva_habitacion;
     }
     
+    
+    //___________________________________Presentacion de habitaciones___________________________________________
+    
+    
     public static void presentacion_habitaciones(){
         Habitacion habitacion;
         
@@ -283,6 +369,10 @@ public class PROYECTO_POO_G2 {
         System.out.println("Presione enter para continuar...");
         sc.nextLine();
     }
+    
+    
+    //___________________________________Presentacion de habitaciones disponibles___________________________________________
+    
     
     public static void presentacion_habitaciones_disponibles(){
         Habitacion habitacion;
@@ -305,6 +395,10 @@ public class PROYECTO_POO_G2 {
         }
     }
     
+    
+    //___________________________________Presentacion de clientes___________________________________________
+    
+    
     public static void presentacion_clientes(){
         Cliente cliente;
         
@@ -318,35 +412,48 @@ public class PROYECTO_POO_G2 {
         sc.nextLine();
     }
     
+    
+    //___________________________________Buscar habitacion por numero___________________________________________
+    
+    
     public static void buscar_habitacion_numero(int n_habitacion){
-        Habitacion habitacion;
         int numero;
         TipoHabitacion tipo;
+        boolean encontrada = false;
         
         List<Habitacion> habitaciones = miHotel.getHabitaciones();
         
-        for (int a=0; a<habitaciones.size() ;a+=1){
-            habitacion = habitaciones.get(a);
+        for (Habitacion habitacion:habitaciones){
             numero = habitacion.getNumero();
-            
-            if (numero == n_habitacion){   
+        
+            if (numero == n_habitacion){  
+                encontrada = true;
                 tipo = habitacion.getTipo();
                 if (habitacion instanceof HabitacionEstandar){
-                    System.out.println("Habitacion Encontrada "+habitacion);
+                    System.out.println("-Habitacion Encontrada "+habitacion);
                 }
                 else if (habitacion instanceof HabitacionSuite){
                     HabitacionSuite habitacionsuite = (HabitacionSuite) habitacion;
-                    System.out.println("Habitacion Encontrada "+habitacionsuite);
+                    System.out.println("-Habitacion Encontrada "+habitacionsuite);
                 }
                 System.out.println("Presione enter para continuar...");
                 sc.nextLine();
                 break;
             }
         }
+        
+        if (encontrada == false){
+            System.out.println("-Habitación no encontrada");
+            System.out.println("Presione enter para continuar...");
+            sc.nextLine();
+        }
     }
     
+    
+    //___________________________________Buscar habitacion por tipo___________________________________________
+    
+    
     public static void buscar_habitacion_tipo(TipoHabitacion tipo_h){
-        Habitacion habitacion;
         int numero;
         TipoHabitacion tipo;
         EstadoHabitacion estado;
@@ -355,10 +462,8 @@ public class PROYECTO_POO_G2 {
         List<Habitacion> habitaciones = miHotel.getHabitaciones();
         boolean encontrado = false;
         
-        for (int a=0; a<habitaciones.size() ;a+=1){
-            habitacion = habitaciones.get(a);
+        for (Habitacion habitacion : habitaciones){
             tipo = habitacion.getTipo();
-            
             if (tipo == tipo_h){
                 if (habitacion instanceof HabitacionEstandar){
                     System.out.println(habitacion);
@@ -377,194 +482,142 @@ public class PROYECTO_POO_G2 {
         sc.nextLine();
     }
     
-    public static Reserva crear_reserva() throws FechasInvalidasException, HabitacionNoDisponibleException, ClienteNoEncontradoException{
-        System.out.println("Ingrese su numero de cedula: ");
-        String cedula_buscada = sc.nextLine();
-        
-        Cliente cliente = null;
-        //Se requirio de un cliente vacio, arreglar con excepciones
-        
-        List<Cliente> clientes = miHotel.getClientes();
-        for (int a=0; a<clientes.size() ;a+=1){
-            if (clientes.get(a).getCedula().equals(cedula_buscada)){
-                cliente = clientes.get(a);
-                break;
-            }
-        }
-        if (cliente==null){
-            System.out.println("No se encontró un cliente con esa cédula.");
-        return null;
-
-        }
-        String cedula = sc.nextLine();
-        Cliente cliente = null;
-
-        for (Cliente c: miHotel.getClientes()){
-            if (c.getCedula().equals(cedula)){
-                cliente = c;
-                break;
-            }
-        }
-        if (cliente==null)throw new ClienteNoEncontradoException("Cliente no registrado ");
-        
-        System.out.println("Ingrese el numero de habitacion que desea, tenemos las siguientes opciones disponibles: ");
-        int numero = Integer.parseInt(sc.nextLine());
-        Habitacion habitacion = null;
-        
-        List<Habitacion> habitaciones = miHotel.getHabitaciones();
-        for (int a = 0; a < habitaciones.size(); a++) {
-        if (habitaciones.get(a).getNumero() == numero_habitacion) {
-            habitacion = habitaciones.get(a);
-            break;
-        }
-    }
-        if (habitacion==null){
-            System.out.println("No se encontró una habitacion con ese numero.");
-        return null;
-        for (Habitacion h: miHotel.getHabitaciones()){
-            if (h.getNumero()==numero){
-                habitacion = h;
-                break;
-            }
-        }
-        if (habitacion==null)throw new HabitacionNoDisponibleException("Habitación no existe."); 
-        if (habitacion.getEstado()!= EstadoHabitacion.DISPONIBLE)
-            throw new HabitacionNoDisponibleException("La habitacion no esta disponible");
-        
-        System.out.println("Ingrese la fecha de entrada en formato DD/MM/AAAA");
-        String entrada = sc.nextLine();
-        LocalDate fecha_Entrada= LocalDate.of(
-            Integer.parseInt(entrada.substring(6)),
-            Integer.parseInt(entrada.substring(3, 5)),
-            Integer.parseInt(entrada.substring(0,2))
-        );
-                    
-        System.out.println("Ingrese la fecha de salida en formato DD/MM/AAAA");
-        String salida = sc.nextLine();
-        int dia_salida = Integer.parseInt(salida.substring(0, 2));
-        int mes_salida = Integer.parseInt(salida.substring(3, 5));
-        int año_salida = Integer.parseInt(salida.substring(6));
-        LocalDate fecha_salida = LocalDate.of(año_salida,mes_salida,dia_salida);
-        
-        if (!fecha_entrada.isBefore(fecha_salida)) {
-        System.out.println("La fecha de entrada debe ser anterior a la de salida.");
-        return null;
-        } 
-        if (habitacion.getEstado()!= EstadoHabitacion.DISPONIBLE) {
-        System.out.println("La habitacion no esta disponible ahora.");
-        return null;
-        } 
-        
-        
-        List<Reserva> reservas = miHotel.getReservas();
-    for (int i = 0; i < reservas.size(); i++) {
-        Reserva r = reservas.get(i);
-        if (r.getHabitacion().equals(habitacion)) {
-            // si las fechas se solapan
-            if (!(fecha_salida.isBefore(r.getEntrada()) || fecha_entrada.isAfter(r.getSalida()))) {
-                System.out.println("La habitación ya está reservada en ese rango de fechas.");
-                return null;
-            }
-        }
-    }
-
-        System.out.println(habitacion);
-        System.out.println(cliente);
-        System.out.println(entrada);
-        System.out.println(salida);
-        
-        Reserva nuevaReserva= new Reserva(cliente,habitacion,fecha_entrada,fecha_salida);
-        miHotel.getReservas().add(nuevaReserva);
-        habitacion.setEstado(EstadoHabitacion.OCUPADA);
-
-        System.out.println("Reserva creada correctamente.");
-        System.out.println(nuevaReserva);
-        return nuevaReserva;
-        LocalDate fecha_Salida= LocalDate.of(
-        Integer.parseInt(salida.substring(6)),
-        Integer.parseInt(salida.substring(3, 5)),
-        Integer.parseInt(salida.substring(0,2))
-        );
-        
-        if (!fecha_Salida.isAfter(fecha_Entrada))
-            throw new FechasInvalidasException("La fecha de salida debe ser posterior a la de entrada");
-
-        return (new Reserva(cliente,habitacion,fecha_Entrada,fecha_Salida));
-    }
-
     
-    public static void presentacion_reservas(){
-        Reserva reserva;
-        List<Reserva> reservas = miHotel.getReservas();
-        boolean hayReservas= false;
+    //___________________________________Crear reserva___________________________________________
+    
+    
+    public static Reserva crear_reserva(){
         
-        if (reservas.isEmpty()) {
-        System.out.println("No hay reservas registradas actualmente.");
-    } else {
-        System.out.println("=== LISTADO DE RESERVAS ===");
-        for (Reserva r : reservas) {
-            System.out.println(r);
-        for (int a=0; a<reservas.size() ;a++){
-            reserva = reservas.get(a);
-            System.out.println(reserva);
-            hayReservas=true;
-        }
-        if (hayReservas==false){
-            System.out.println("No hay reservas registradas.");
-        }
-    }
-}
-    public static void consultar_disponible_fecha(LocalDate fecha1, LocalDate fecha2){
-        Reserva reserva = null;
-        Habitacion hab;
-        Habitacion habitacion;
-        LocalDate fecha_entrada;
-        LocalDate fecha_salida;
-        boolean disponible= false;
+        //Ingrese numero de cedula
+        System.out.println("Ingrese su numero de cedula: ");
         
-        List<Habitacion> habitaciones = miHotel.getHabitaciones();
-        List<Reserva> reservas = miHotel.getReservas();
+        String cedula = sc.nextLine();
         
-        for (int a=0; a<habitaciones.size() ;a+=1){
-            habitacion = habitaciones.get(a);
-            boolean disponible = true;
-            boolean ocupada = false;
-            
-            for (int b=0; b<reservas.size() ;b+=1){
-                reserva = reservas.get(b);
-                hab = reserva.getHabitacion();
-                if ((hab.getNumero()==habitacion.getNumero())&&(habitacion.getEstado()==EstadoHabitacion.DISPONIBLE)){
-                    fecha_entrada = reserva.getEntrada();
-                    fecha_salida = reserva.getSalida();
-                    if (!(fecha2.isBefore(fecha_entrada) || fecha1.isAfter(fecha_salida))) {
-                    disponible = false;
+        //Se busca el cliente con ese numero de cedula (Se considera que cada cliente tiene un unico numero de cedula)
+        //POR IMPLEMENTAR_______________
+        //Si no existe, se vuelve a pedir
+        Cliente cliente = null;
+        LocalDate fecha_entrada = null;
+        LocalDate fecha_salida = null;
+
+        do{
+            for (Cliente c: miHotel.getClientes()){
+                if (c.getCedula().equals(cedula)){
+                    cliente = c;
                     break;
-                
-                if ((hab.getNumero()==habitacion.getNumero())){
-                    fecha_entrada = reserva.getEntrada();
-                    fecha_salida = reserva.getSalida();
-                    if ((!fecha2.isAfter(fecha_entrada))||(!fecha1.isBefore(fecha_salida))){
-                        ocupada= true;
+                }
+            }
+            if (cliente==null){
+                System.out.println("Cliente no registrado ");
+            }
+        }while (cliente==null);
+        
+        //Se presentan las habitaciones disponibles (POR IMPLEMENTAR_________________)
+        System.out.println("Ingrese el numero de habitacion que desea, tenemos las siguientes opciones disponibles: ");
+        
+        //Se valida que la habitacion sea apta (exita, disponible en las fechas requeridas)
+        Habitacion habitacion = null;
+        do{
+            //Se pide el numero de la habitacion a reservar y se busca (si no se encuentra se vuelve a pedir)
+
+            while(habitacion==null){
+                System.out.print("Ingrese el numero de habitacion que desea: ");
+                int numero = sc.nextInt();
+                sc.nextLine();
+
+                for (Habitacion h: miHotel.getHabitaciones()){
+                    if (h.getNumero()==numero){
+                        habitacion = h;
+                        //Se supone que cada habitacion tiene un número único (POR IMPLEMENTAR________)
+                        break;
+                    }
+                }
+                if (habitacion==null){
+                    System.out.println("Habitación no existe.");
+                }
+            }
+
+            //Se ingresan las fechas de entrada y salida
+            //Se valida que la fecha de entrada sea anterior a la de salida, si no, se pide devuelta las fechas
+            do{
+                System.out.println("Ingrese la fecha de entrada en formato DD/MM/AAAA");
+                String entrada = sc.nextLine();
+                fecha_entrada = LocalDate.parse(entrada,formato);
+
+                System.out.println("Ingrese la fecha de salida en formato DD/MM/AAAA");
+                String salida = sc.nextLine();
+                fecha_salida = LocalDate.parse(salida,formato);
+
+                if (!fecha_entrada.isBefore(fecha_salida)) {
+                    System.out.println("La fecha de entrada debe ser anterior a la de salida, intente denuevo.");
+                    fecha_salida = null;
+                }
+            }while(fecha_salida==null);
+
+            //Se valida que la habitacion no esta reservada, si lo está, se lanza un error y se vuelve a pedir habitacion
+            for (Reserva r : miHotel.getReservas()) {
+                if (r.getHabitacion().equals(habitacion)) {
+                    // Si las fechas se solapan la habitacion no es valida
+                    if (!(fecha_salida.isBefore(r.getEntrada()) || fecha_entrada.isAfter(r.getSalida()))){
+                        System.out.println("La habitación ya está reservada en ese rango de fechas.");
+                        habitacion = null;
                     }
                 }
             }
-        if (ocupada ==false){
-            if (habitacion.getEstado()==EstadoHabitacion.DISPONIBLE){
-                System.out.println(habitacion);
-                disponible=true;
-            }
-        }
-        if (disponible && habitacion.getEstado() == EstadoHabitacion.DISPONIBLE) {
-            System.out.println("Habitación disponible: " + habitacion);
-        }
+        }while(habitacion==null);
+        
+        Reserva nuevaReserva= new Reserva(cliente,habitacion,fecha_entrada,fecha_salida);
+        return nuevaReserva;
+        //ES NECESARIO IMPLEMENTAR SISTEMA PARA OCUPAR HABITACIONES CUANDO LLEGUEN LAS FECHAS_______
     
     }
-}}
-    
-    if (disponible==false){
-        System.out.println("No hay habitaciones disponibles en ese rango de fechas.");
+
+    //___________________________________Presentar Reservas___________________________________________
+    public static void presentacion_reservas(){
+        Reserva reserva;
+        List<Reserva> reservas = miHotel.getReservas();
+        
+        if (reservas.isEmpty()) {
+            System.out.println("No hay reservas registradas actualmente.");
+        } else {
+            System.out.println("=== LISTADO DE RESERVAS ===");
+            for (Reserva r : reservas) {
+                System.out.println(r);
             }
-        }  
+        }
+    }
+    
+    //___________________________________Consultar habitaciones disponibles en fechas________________________________
+    public static void consultar_disponible_fecha(LocalDate fecha_entrada, LocalDate fecha_salida){
+        Habitacion hab;
+        List<Habitacion> habitaciones_disponibles = new ArrayList<>();
+        List<Habitacion> habitaciones_no_disponibles = new ArrayList<>();
+        
+        for (Reserva reserva : miHotel.getReservas()){
+            hab = reserva.getHabitacion();
+            if(fecha_entrada.isAfter(reserva.getSalida())||fecha_salida.isBefore(reserva.getEntrada())){
+                if (!(habitaciones_disponibles.contains(hab))){
+                    habitaciones_disponibles.add(hab);
+                }
+            }else{
+                habitaciones_no_disponibles.add(hab);
+            }
+        }
+        
+        for (Habitacion habitacion : miHotel.getHabitaciones()){
+            if((!(habitaciones_no_disponibles.contains(habitacion)))&&(!(habitaciones_disponibles.contains(habitacion)))){
+                habitaciones_disponibles.add(habitacion);
+            }
+        }
+        
+        if (habitaciones_disponibles.isEmpty()){
+            System.out.println("No hay habitaciones disponibles en las fechas escogidas");
+        }else{
+            System.out.println("Habitaciones disponibles: ");
+            for (Habitacion habitacion : habitaciones_disponibles){
+                System.out.println("- "+habitacion);
+            }
+        }
     }
 }
 
