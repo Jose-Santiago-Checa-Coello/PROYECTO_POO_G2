@@ -19,7 +19,7 @@ public class Factura {
     public BigDecimal getImpuestoPorcentaje(){
         return porcentajeIva;
     }
-    public String generarTexto(){
+    public String toString(){
         DateTimeFormatter f= DateTimeFormatter.ofPattern("dd-MM-yyyy");
         BigDecimal subtotal= reserva.getTotal();
         BigDecimal impuesto= subtotal.multiply(porcentajeIva).setScale(2, RoundingMode.HALF_UP);
@@ -35,6 +35,7 @@ public class Factura {
                    "Entrada: " + reserva.getEntrada().format(f) + "\n" +
                    "Salida: " + reserva.getSalida().format(f) + "\n" +
                    "Noches: " + reserva.noches() + "\n" +
+                //ERROR: SE ESTA ENVIANDO 0 EN LA TARIFA BASE (TAMBIEN REVISAR QUE LA TARIFA POR NOCHE CAMBIA SI ES SUITE)
                    "Tarifa por noche: " + reserva.getHabitacion().getTarifaBase().setScale(2, RoundingMode.HALF_UP) + "\n" +
                    "Subtotal: " +subtotal.setScale(2, RoundingMode.HALF_UP) + "\n" +
                    "Impuesto: " + porcentajeIva.multiply(new BigDecimal("100")).setScale(0) + "%): $" + impuesto + "\n" +

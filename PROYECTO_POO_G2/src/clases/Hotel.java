@@ -10,6 +10,8 @@ import java.util.List;
 import java.time.LocalDate;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.temporal.ChronoUnit;
+import java.util.Collections;
 
 /**
  *
@@ -63,17 +65,27 @@ public class Hotel {
        
        return nueva;
     }*/
-    public int getIngresosPorFecha(LocalDate fechainicio,
-            LocalDate fechafin){
-        int contador=0;
-    
-        for (Reserva a: reservas ){
-            if ((a.getEntrada().isAfter(fechainicio) || a.getEntrada().isEqual(fechafin))&&
-                (a.getSalida().isBefore(fechafin)|| a.getSalida().isEqual(fechafin))); 
-            contador++;
+    public BigDecimal getIngresosPorFecha(LocalDate fecha_entrada,LocalDate fecha_salida){
+        BigDecimal ingresos = new BigDecimal("0");
+        for (Reserva r: reservas ){
+            long dias = 0;
+            List<LocalDate> entradas = List.of(fecha_entrada,r.getEntrada()); 
+            List<LocalDate> salidas = List.of(fecha_salida,r.getSalida()); 
+            LocalDate inicio = Collections.max(entradas);
+            LocalDate fin = Collections.min(salidas);
+            dias = ChronoUnit.DAYS.between(inicio, fin)+1;
+            
+            if (dias>0){
+                if (r.getHabitacion() instanceof HabitacionEstandar){
+                    ingresos = ingresos.add(r.getHabitacion().getTarifaBase().multiply(new BigDecimal(dias)));
+                }else if(r.getHabitacion() instanceof HabitacionSuite){
+                    ingresos = ingresos.add(r.getHabitacion().calcularTarifaBase().multiply(new BigDecimal(dias)));
+                }
+            }
         }
-    return contador;
+        return ingresos;
     }
+    
     public String marcarHabitacion(int numero, EstadoHabitacion estado){ 
         boolean h_encontrada= false;
         String mensaje= "";

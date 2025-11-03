@@ -92,7 +92,7 @@ public class Reserva {
     }
 
     public long noches() {
-        long dias = ChronoUnit.DAYS.between(entrada, salida);
+        long dias = ChronoUnit.DAYS.between(entrada, salida) + 1;
         return Math.max(dias, 0);
     }
     public void confirmar(){
