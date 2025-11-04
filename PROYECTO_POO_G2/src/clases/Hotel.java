@@ -13,6 +13,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Collections;
 import java.util.Scanner;
+import java.util.Comparator;
 
 /**
  *
@@ -75,34 +76,6 @@ public class Hotel {
         return ingresos;
     }
     
-    public String marcarHabitacion(int numero, EstadoHabitacion estado){ 
-        boolean h_encontrada= false;
-        String mensaje= "";
-        for (Habitacion h: habitaciones){
-            if ((h.getNumero()== numero)){
-                h_encontrada=true;
-                switch(estado){
-                        case MANTENIMIENTO:
-                            h.setEstado(EstadoHabitacion.MANTENIMIENTO);
-                            mensaje= "La habitacion cambio a estado MANTENIMIENTO";
-                            break;
-                        case DISPONIBLE:
-                            h.setEstado(EstadoHabitacion.DISPONIBLE);
-                            mensaje= "La habitacion cambio a estado DISPONIBLE";
-                            break;
-                        case OCUPADA:
-                            h.setEstado(EstadoHabitacion.OCUPADA);
-                            mensaje= "La habitacion cambio a estado OCUPADA";
-                            break;
-                            
-                    }
-            }
-        } 
-        if (!h_encontrada){
-            mensaje= "Habitacion no encontrada";
-        }
-        return mensaje;
-    }
     public Reserva buscarReservaPorId(int codigo){
         for (Reserva r : reservas) {
             if (r.getCodigo()==codigo){
@@ -441,9 +414,12 @@ public class Hotel {
                         habitacion = null;
                     }
                 }while(habitacion==null);
-
-                nuevaReserva = new Reserva(cliente,habitacion,fecha_entrada,fecha_salida,EstadoReserva.PENDIENTE);
-            }
+                try{
+                    nuevaReserva = new Reserva(cliente,habitacion,fecha_entrada,fecha_salida,EstadoReserva.PENDIENTE);
+                } catch (FechasInvalidasException ex) {
+                    System.out.println(ex.getMessage());
+                }
+        }
         }while(Habitaciones_disponibles.isEmpty());
         return nuevaReserva;
     }
@@ -488,6 +464,7 @@ public class Hotel {
                 reservas.add(reserva);
             }
         }
+        reservas.sort(Comparator.comparing(Reserva::getEntrada));
         if (reservas.isEmpty()) {
             System.out.println("No hay reservas registradas a nombre del cliente actualmente.");
         } else {

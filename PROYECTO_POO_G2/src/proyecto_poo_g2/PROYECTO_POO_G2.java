@@ -13,6 +13,8 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class PROYECTO_POO_G2 {
     private static Scanner sc = new Scanner(System.in);
@@ -46,8 +48,15 @@ public class PROYECTO_POO_G2 {
         miHotel.agregarCliente(cliente_prueba);
         miHotel.agregarCliente(new Cliente("0919303248","María López", "0922334455"));
         miHotel.agregarCliente(new Cliente("0903583107","Carlos Ruiz", "0966778899"));
-        miHotel.agregarReserva(new Reserva(cliente_prueba,habitacion_prueba,LocalDate.of(2025,11,2),LocalDate.of(2025,11,3),EstadoReserva.CONFIRMADA));
-        miHotel.agregarReserva(new Reserva(cliente_prueba,habitacion_prueba,LocalDate.of(2025,11,3),LocalDate.of(2025,11,6),EstadoReserva.CONFIRMADA));
+        try {
+            miHotel.agregarReserva(new Reserva(cliente_prueba,habitacion_prueba,LocalDate.of(2025,11,2),LocalDate.of(2025,11,3),EstadoReserva.CONFIRMADA));
+            miHotel.agregarReserva(new Reserva(cliente_prueba,habitacion_prueba,LocalDate.of(2025,11,3),LocalDate.of(2025,11,6),EstadoReserva.CONFIRMADA));
+            miHotel.agregarReserva(new Reserva(cliente_prueba,habitacion_prueba,LocalDate.of(2025,12,05),LocalDate.of(2025,12,10),EstadoReserva.CONFIRMADA));
+        
+        } catch (FechasInvalidasException ex) {
+            System.out.println(ex.getMessage());
+            System.exit(0);
+        }
         
         int opciones = -1;
         
