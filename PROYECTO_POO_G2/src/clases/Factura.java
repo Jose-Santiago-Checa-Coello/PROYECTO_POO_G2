@@ -9,12 +9,11 @@ import java.time.format.DateTimeFormatter;
 import java.math.RoundingMode;
 
 public class Factura {
-    private BigDecimal porcentajeIva;
+    private static BigDecimal porcentajeIva = new BigDecimal("0.15");
     private Reserva reserva;
     
     public Factura(Reserva reserva){
         this.reserva=reserva;
-        this.porcentajeIva= new BigDecimal("0.15");
     }
     public BigDecimal getImpuestoPorcentaje(){
         return porcentajeIva;

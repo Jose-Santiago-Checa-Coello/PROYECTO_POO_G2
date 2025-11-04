@@ -23,20 +23,19 @@ public class Reserva {
     private LocalDate salida;
     
     public Reserva(Cliente cliente, Habitacion habitacion,
-            LocalDate entrada, LocalDate salida){
+            LocalDate entrada, LocalDate salida, EstadoReserva estado){
                 
             this.codigo = contador++;
             this.cliente= cliente;
-            this.codigo= codigo;
             this.entrada= entrada;
-            this.estado= EstadoReserva.PENDIENTE;
+            this.estado= estado;
             this.salida= salida;
             this.habitacion= habitacion;
             this.total= calcularTotal();
     }
     public BigDecimal calcularTotal() {
 
-       long noches = ChronoUnit.DAYS.between(entrada, salida) + 1;
+       long noches = ChronoUnit.DAYS.between(entrada, salida);
        if (noches <= 0) {
            return BigDecimal.ZERO;
        } else {
@@ -63,7 +62,6 @@ public class Reserva {
         return habitacion;
     }
     public BigDecimal getTotal(){
-        
         return total;
     }
     public LocalDate getSalida(){
@@ -92,7 +90,7 @@ public class Reserva {
     }
 
     public long noches() {
-        long dias = ChronoUnit.DAYS.between(entrada, salida) + 1;
+        long dias = ChronoUnit.DAYS.between(entrada, salida);
         return Math.max(dias, 0);
     }
     public void confirmar(){
