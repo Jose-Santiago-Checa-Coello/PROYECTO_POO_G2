@@ -36,7 +36,7 @@ public class Reserva {
     }
     public BigDecimal calcularTotal() {
 
-       long noches = ChronoUnit.DAYS.between(entrada, salida);
+       long noches = ChronoUnit.DAYS.between(entrada, salida) + 1;
        if (noches <= 0) {
            return BigDecimal.ZERO;
        } else {

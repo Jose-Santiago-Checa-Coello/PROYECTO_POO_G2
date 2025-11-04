@@ -42,29 +42,6 @@ public class Hotel {
     public void agregarReserva(Reserva r){
         reservas.add(r);
     }
-    /*public Reserva crearReserva(Cliente cliente, Habitacion habitacion, LocalDate entrada, LocalDate salida)
-            throws FechasInvalidasException, HabitacionNoDisponibleException {
-        
-       if (!entrada.isBefore(salida)){
-           throw new FechasInvalidasException("La fecha de entrada debe seranterior a la fecha de salida");
-       }
-       if (habitacion.getEstado() != EstadoHabitacion.DISPONIBLE) {
-            throw new HabitacionNoDisponibleException("La habitación no está disponible actualmente.");
-       }
-       for (Reserva r: reservas) {
-           if (r.getHabitacion().equals(habitacion)&&
-                   !(salida.isBefore(r.getEntrada())|| entrada.isAfter(r.getSalida()))){
-               
-           }
-       }
-       int nuevoCodigo= reservas.size()+1;
-       Reserva nueva = new Reserva(cliente, habitacion, entrada, salida);
-       nueva.confirmar();
-       reservas.add(nueva);
-       habitacion.setEstado(EstadoHabitacion.OCUPADA);
-       
-       return nueva;
-    }*/
     public BigDecimal getIngresosPorFecha(LocalDate fecha_entrada,LocalDate fecha_salida){
         BigDecimal ingresos = new BigDecimal("0");
         for (Reserva r: reservas ){

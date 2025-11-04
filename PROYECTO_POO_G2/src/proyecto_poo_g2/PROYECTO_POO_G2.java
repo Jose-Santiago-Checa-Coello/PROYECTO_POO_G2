@@ -21,7 +21,6 @@ public class PROYECTO_POO_G2 {
     private static String formato_cedula = "09\\d{8}";
     private static String formato_telefono = "09\\d{8}";
     private static String formato_fecha = "\\d{2}/\\d{2}/\\d{4}";
-    private static Cliente sistema = new Cliente("0999999999", "Mantenimiento", "0999999999");
     //______________________Se comprueba la fecha actual_________________________________
     /*IDs disponibles:
     -Ecuador Continental
@@ -51,10 +50,11 @@ public class PROYECTO_POO_G2 {
         
         int opciones = -1;
         
-        
+        actualizar_estado();
         //_________________________________Main____________________________________________
         System.out.println("Bienvenido al sistema de administración del hotel");
         do{
+            fecha_actual = LocalDate.now(ZoneId.of("America/Guayaquil"));
             actualizar_estado();
             //___________________________________Menú___________________________________________
             System.out.println("Fecha actual: "+fecha_actual);
@@ -149,6 +149,8 @@ public class PROYECTO_POO_G2 {
                     Reserva nueva = crear_reserva();
                     miHotel.agregarReserva(nueva);
                     System.out.println("Reserva creada exitosamente: "+nueva);
+                    System.out.println("Presione enter para continuar...");
+                    sc.nextLine();
                     
                     break;
                     
@@ -161,13 +163,26 @@ public class PROYECTO_POO_G2 {
                 case 9:
                     //__________________Menu consultar habitaciones diponibles entre fechas____________________
                     
-                    LocalDate fecha_entrada = validar_fecha("Ingrese la fecha de entrada: ");
-                    LocalDate fecha_salida = validar_fecha("Ingrese la fecha de salida: ");
+                    LocalDate fecha_entrada = null;
+                    LocalDate fecha_salida = null;
+                    do{
+                        fecha_entrada = validar_fecha("Ingrese la fecha de entrada: ");
+                        if(fecha_actual.isAfter(fecha_entrada)){
+                                System.out.println("+Las fechas no pueden ser pasadas");
+                                fecha_entrada = null;
+                        }
+                    }while(fecha_entrada==null);
+                    do{
+                        fecha_salida = validar_fecha("Ingrese la fecha de salida: ");
+                        if(fecha_entrada.isAfter(fecha_salida)){
+                            System.out.println("+La fecha de entrada no puede ser anterior a la de salida");
+                            fecha_salida = null;
+                        }
+                    }while(fecha_salida==null);
                     presentacion_habitaciones_disponibles(fecha_entrada, fecha_salida);
                     System.out.println("Presione enter para continuar...");
                     sc.nextLine();
                     break;
-            
                 case 10:
                     //_________________________Menu calcular ingresos entre fechas_________________________________
                     
@@ -186,7 +201,9 @@ public class PROYECTO_POO_G2 {
                             System.out.println("No se hacen facturas de reservas canceladas");
                         }else{
                             Factura f = new Factura(r);
-                            r.setEstadoReserva(EstadoReserva.CONFIRMADA);
+                            if(r.getEstadoReserva().equals(EstadoReserva.PENDIENTE)){
+                                r.setEstadoReserva(EstadoReserva.CONFIRMADA);               
+                            }
                             System.out.println(f);
                         }
                     }
@@ -209,13 +226,11 @@ public class PROYECTO_POO_G2 {
                     switch (eleccion){
                         case "DISPONIBLE":
                             marcar_disponible();
-                            System.out.println("Habitacion ya disponible");
                             System.out.println("Presione enter para continuar...");
                             sc.nextLine();
                             break;
                         case "MANTENIMIENTO":
                             marcar_mantenimiento();
-                            System.out.println("Habitacion ya en mantenimiento");
                             System.out.println("Presione enter para continuar...");
                             sc.nextLine();
                             break;
@@ -260,9 +275,15 @@ public class PROYECTO_POO_G2 {
             }
         }while(cedula==null);
         
-        System.out.print("Ingrese el nombre completo del cliente: ");
-        String nombre = sc.nextLine();
-        
+        String nombre = null;
+        do{
+            System.out.print("Ingrese el nombre completo del cliente: ");
+            nombre = sc.nextLine();
+            if(nombre.isEmpty()){
+                System.out.println("+No puede ingresar un nombre vacio");
+                nombre = null;
+            }
+        }while(nombre==null);
         
         String telefono = null;
         do{
@@ -290,7 +311,7 @@ public class PROYECTO_POO_G2 {
 
             //Se valida que el numero de habitacion sea unico
             for (Habitacion habitacion : miHotel.getHabitaciones()){
-                if (habitacion.getNumero()==numero_habitacion){
+                if (numero_habitacion.equals(habitacion.getNumero())){
                     System.out.println("+Numero de habitacion ya existente");
                     numero_habitacion = null;
                     break;
@@ -343,43 +364,35 @@ public class PROYECTO_POO_G2 {
     
     public static void presentacion_habitaciones_disponibles(LocalDate fecha_entrada, LocalDate fecha_salida){
         int numero;
+        boolean correcto = false;
         EstadoHabitacion estado;
         List<Habitacion> habitaciones_disponibles = new ArrayList<>();
         List<Habitacion> habitaciones_no_disponibles = new ArrayList<>();
-
-        for (Reserva reserva : miHotel.getReservas()){
-            boolean cond1 = fecha_entrada.isAfter(reserva.getSalida());
-            boolean cond2 = fecha_salida.isBefore(reserva.getEntrada());
-            Habitacion habitacion = reserva.getHabitacion();
-            if (cond1 || cond2){
-                if (habitacion instanceof HabitacionEstandar){
-                    HabitacionEstandar habitacion_estandar = (HabitacionEstandar) habitacion;
-                    if (!(habitaciones_disponibles.contains(habitacion_estandar))){
-                        habitaciones_disponibles.add(habitacion_estandar);
-                    }
-                }else if (habitacion instanceof HabitacionSuite){
-                    HabitacionSuite habitacion_suite = (HabitacionSuite) habitacion;
-                    if (!(habitaciones_disponibles.contains(habitacion_suite))){
-                        habitaciones_disponibles.add(habitacion_suite);
-                    }
-                }
-            }else{
-                if (habitacion instanceof HabitacionEstandar){
-                    HabitacionEstandar habitacion_estandar = (HabitacionEstandar) habitacion;
-                    if (!(habitaciones_no_disponibles.contains(habitacion_estandar))){
-                        habitaciones_no_disponibles.add(habitacion_estandar);
-                    }
-                }else if (habitacion instanceof HabitacionSuite){
-                    HabitacionSuite habitacion_suite = (HabitacionSuite) habitacion;
-                    if (!(habitaciones_no_disponibles.contains(habitacion_suite))){
-                        habitaciones_no_disponibles.add(habitacion_suite);
+        
+        for(Habitacion habitacion : miHotel.getHabitaciones()){
+            boolean disponible = false;
+            boolean reservado = false;
+            for(Reserva reserva : miHotel.getReservas()){
+                if(reserva.getHabitacion().equals(habitacion) && !reserva.getEstadoReserva().equals(EstadoReserva.CANCELADA)){
+                    reservado = true;
+                    boolean cond1 = fecha_entrada.isAfter(reserva.getSalida());
+                    boolean cond2 = fecha_salida.isBefore(reserva.getEntrada());
+                    if (cond1 || cond2){
+                        disponible = true;
+                    }else{
+                        disponible = false;
+                        break;
                     }
                 }
             }
-        }
-        for (Habitacion hab : miHotel.getHabitaciones()){
-            if (!habitaciones_disponibles.contains(hab) && !habitaciones_no_disponibles.contains(hab) && hab.getEstado()!=EstadoHabitacion.MANTENIMIENTO){
-                habitaciones_disponibles.add(hab);
+            if (reservado == false){
+                disponible = true;
+            }
+            if (habitacion.getEstado().equals(EstadoHabitacion.MANTENIMIENTO)){
+                disponible = false;
+            }
+            if (disponible == true){
+                habitaciones_disponibles.add(habitacion);
             }
         }
         System.out.println("Tenemos las siguientes habitaciones disponibles");
@@ -508,19 +521,23 @@ public class PROYECTO_POO_G2 {
         
         //Se ingresan las fechas de entrada y salida
         //Se valida que la fecha de entrada sea anterior a la de salida, si no, se pide devuelta las fechas
+        //Se valida que las fechas no sean pasadas (minimo la fecha de entrada y salida deben ser hoy)
         LocalDate fecha_entrada = null;
         LocalDate fecha_salida = null;
         do{
-            fecha_entrada = validar_fecha("Ingrese la fecha de entrada en formato DD/MM/AAAA: ");
-
+            fecha_entrada = validar_fecha("Ingrese la fecha de entrada en formato DD/MM/AAAA: ");  
+            if (fecha_entrada.isBefore(fecha_actual)){
+                System.out.println("+Las fechas no pueden ser pasadas");
+                fecha_entrada = null;
+            }
+        }while(fecha_entrada==null);
+        do{
             fecha_salida = validar_fecha("Ingrese la fecha de salida en formato DD/MM/AAAA: ");
-
-            if (!fecha_entrada.isBefore(fecha_salida)) {
-                System.out.println("+La fecha de entrada debe ser anterior a la de salida");
+            if (fecha_entrada.isAfter(fecha_salida)) {
+                System.out.println("+La fecha de entrada debe ser anterior o igual a la de salida");
                 fecha_salida = null;
             }
         }while(fecha_salida==null);
-        
         
         //Se presentan las habitaciones disponibles
         presentacion_habitaciones_disponibles(fecha_entrada, fecha_salida);
@@ -543,7 +560,7 @@ public class PROYECTO_POO_G2 {
                 if (habitacion==null){
                     System.out.println("+Habitación no existe.");
                 }
-                if (habitacion.getEstado()==EstadoHabitacion.MANTENIMIENTO){
+                else if (habitacion.getEstado()==EstadoHabitacion.MANTENIMIENTO){
                     System.out.println("+La habitacion está en mantenimiento");
                     habitacion = null;
                 }
@@ -552,12 +569,14 @@ public class PROYECTO_POO_G2 {
             //Se valida que la habitacion no esta reservada, si lo está, se lanza un error y se vuelve a pedir habitacion
             for (Reserva r : miHotel.getReservas()) {
                 if (r.getHabitacion().equals(habitacion)) {
-                    // Si las fechas se solapan la habitacion no es valida
-                    boolean cond1 = fecha_entrada.isAfter(r.getSalida());
-                    boolean cond2 = fecha_salida.isBefore(r.getEntrada());
-                    if (!(cond1 || cond2)){
-                        System.out.println("+La habitación ya está reservada en ese rango de fechas.");
-                        habitacion = null;
+                    if(r.getEstadoReserva()!=EstadoReserva.CANCELADA){
+                        // Si las fechas se solapan la habitacion no es valida
+                        boolean cond1 = fecha_entrada.isAfter(r.getSalida());
+                        boolean cond2 = fecha_salida.isBefore(r.getEntrada());
+                        if (!(cond1 || cond2)){
+                            System.out.println("+La habitación ya está reservada en ese rango de fechas.");
+                            habitacion = null;
+                        }
                     }
                 }
             }
@@ -604,7 +623,7 @@ public class PROYECTO_POO_G2 {
             }
         }
         if (reservas.isEmpty()) {
-            System.out.println("No hay reservas registradas actualmente.");
+            System.out.println("No hay reservas registradas a nombre del cliente actualmente.");
         } else {
             System.out.println("=== LISTADO DE RESERVAS ===");
             for (Reserva r : reservas) {
@@ -628,6 +647,10 @@ public class PROYECTO_POO_G2 {
                 System.out.println("Ingrese un valor entero válido");
                 n = null;
             }
+            if (n!= null && n<=0){
+                System.out.println("Ingrese un valor entero positivo distinto de 0");
+                n=null;
+            }
         }while(n==null);
         return n;
     }
@@ -644,21 +667,59 @@ public class PROYECTO_POO_G2 {
                 System.out.println("Ingrese un valor decimal válido");
                 n = null;
             }
+            if (n!= null && n.signum()<=0){
+                System.out.println("Ingrese un valor decimal positivo");
+                n = null;
+            }
         }while(n==null);
         return n;
     }
     
     //_______________________________Actualizar estado de habitaciones por fecha________________________________
     public static void actualizar_estado(){
+        //Actualizacion del estado de las habitaciones segun las reservas
+        for (Habitacion habitacion : miHotel.getHabitaciones()){
+            //Si la habitacion esta en mantenimiento no se actualiza
+            if (habitacion.getEstado() == EstadoHabitacion.MANTENIMIENTO){
+                continue;
+            }
+            boolean disponible = true;
+            for(Reserva reserva : miHotel.getReservas()){ 
+                if (reserva.getHabitacion().equals(habitacion)){
+                    boolean cond1 = fecha_actual.isAfter(reserva.getEntrada()) || fecha_actual.isEqual(reserva.getEntrada());
+                    boolean cond2 = fecha_actual.isBefore(reserva.getSalida()) || fecha_actual.isEqual(reserva.getSalida());
+                    boolean cond3 = reserva.getEstadoReserva()!=EstadoReserva.CANCELADA;
+
+                    if (cond1 && cond2 && cond3){
+                        disponible = false;
+                        break;
+                    } 
+                }
+            }
+            if (disponible){
+                habitacion.setEstado(EstadoHabitacion.DISPONIBLE);
+            }else{
+                habitacion.setEstado(EstadoHabitacion.OCUPADA);
+            }
+        }
+        
         for(Reserva reserva : miHotel.getReservas()){
-            boolean cond1 = fecha_actual.isAfter(reserva.getEntrada()) || fecha_actual.isEqual(reserva.getEntrada());
-            boolean cond2 = fecha_actual.isBefore(reserva.getSalida()) || fecha_actual.isEqual(reserva.getSalida());
-            //boolean cond3 = fecha_actual.isBefore(reserva.getEntrada()) || fecha_actual.isAfter(reserva.getSalida());
-         
-            if (cond1 && cond2 && reserva.getEstadoReserva()!=EstadoReserva.CANCELADA){
-                reserva.getHabitacion().setEstado(EstadoHabitacion.OCUPADA);
-            }else if(reserva.getHabitacion().getEstado()!=EstadoHabitacion.MANTENIMIENTO){
-                reserva.getHabitacion().setEstado(EstadoHabitacion.DISPONIBLE);
+            boolean conda = fecha_actual.isAfter(reserva.getSalida()) && reserva.getEstadoReserva() == EstadoReserva.CONFIRMADA;
+            if (conda){
+                reserva.setEstadoReserva(EstadoReserva.FINALIZADA);
+            }
+
+            boolean condb = fecha_actual.isAfter(reserva.getEntrada()) && reserva.getEstadoReserva() == EstadoReserva.PENDIENTE;
+            if (condb){
+                reserva.setEstadoReserva(EstadoReserva.CANCELADA);
+            }
+
+            boolean condc = fecha_actual.isEqual(reserva.getEntrada());
+            boolean condd = reserva.getHabitacion().getEstado() == EstadoHabitacion.MANTENIMIENTO;
+            boolean conde = reserva.getEstadoReserva() == EstadoReserva.PENDIENTE || reserva.getEstadoReserva() == EstadoReserva.CONFIRMADA;
+            
+            if (condc && condd && conde) {
+                reserva.setEstadoReserva(EstadoReserva.CANCELADA);
             }
         }
     }
@@ -687,13 +748,14 @@ public class PROYECTO_POO_G2 {
             if (!fecha.matches(formato_fecha)){
                 System.out.println("+Ingrese una fecha en el formato especificado (DD/MM/AAAA)");
                 fecha = null;
-            }
-            try{
-                fecha_f = LocalDate.parse(fecha,formato);
-            }catch(java.time.DateTimeException e){
-                System.out.println("Ingrese una fecha válida");
-                fecha_f = null;
-                fecha = null;
+            }else{
+                try{
+                    fecha_f = LocalDate.parse(fecha,formato);
+                }catch(java.time.DateTimeException e){
+                    System.out.println("Ingrese una fecha válida");
+                    fecha_f = null;
+                    fecha = null;
+                }
             }
         }while(fecha==null);
         return fecha_f;
@@ -701,8 +763,16 @@ public class PROYECTO_POO_G2 {
     
     //_____________________Calcular ingresos entre fechas________________________________
     public static void ingresos_entre_fechas(){
-        LocalDate fecha_inicio = validar_fecha("Ingrese la fecha de inicio en el formato (DD/MM/AAAA): ");
-        LocalDate fecha_fin = validar_fecha("Ingrese la fecha final en el formato (DD/MM/AAAA): ");
+        LocalDate fecha_inicio = null;
+        LocalDate fecha_fin = null;
+        fecha_inicio = validar_fecha("Ingrese la fecha de inicio en el formato (DD/MM/AAAA): ");
+        do{
+            fecha_fin = validar_fecha("Ingrese la fecha final en el formato (DD/MM/AAAA): ");
+            if (fecha_inicio.isAfter(fecha_fin)) {
+                System.out.println("+La fecha de inicio debe ser anterior a la de fin");
+                fecha_fin = null;
+            }
+        }while(fecha_fin==null);
 
         BigDecimal ingresos = miHotel.getIngresosPorFecha(fecha_inicio, fecha_fin);
         System.out.println("Ingresos entre fechas " + fecha_inicio + " - "+ fecha_fin + ": "+ ingresos);
@@ -711,16 +781,19 @@ public class PROYECTO_POO_G2 {
     }
     
     //____________________Marcar habitacion disponible/mantenimiento____________________
-    //Instruccion 1: Si la habitacion se marca disponible y si hay una reserva en curso, La fecha de salida de la reserva es setteada a un dia antes del actual
+    //Instruccion 1: La habitacion se marca disponible y si hay una reserva en curso, La fecha de salida de la reserva es setteada a un dia antes del actual
     // (la habitacion se marca disponible inmediatamente)
-    //Instruccion 2: Si la habiacion se marca en mantenimiento se crea una reserva a nombre del sistema y se marca el estado en mantenimiento
-    public static void marcar_disponible(){
+    //Y si la fecha actual coincide con la entrada de dicha reserva, entonces la reserva se marca como cancelada
+    //Instruccion 2: La habiacion se marca en mantenimiento y si hay una reserva en curso, La fecha de salida de la reserva es setteada a un dia antes del actual
+    // (la habitacion se marca en mantenimiento inmediatamente)
+    //Y si la fecha actual coincide con la entrada de dicha reserva, entonces la reserva se marca como cancelada
+    public static void cambiar_estado(EstadoHabitacion estado){
         Integer n_habitacion = null;
         Habitacion habitacion = null;
         do{
             n_habitacion = validar_int("Ingrese el numero de habitacion: ");
             for (Habitacion hab : miHotel.getHabitaciones()){
-                if (n_habitacion == hab.getNumero()){
+                if (n_habitacion.equals(hab.getNumero())){
                     habitacion = hab;
                     break;
                 }
@@ -731,63 +804,35 @@ public class PROYECTO_POO_G2 {
             }
         }while(n_habitacion == null);
         
-        if(habitacion.getEstado() == EstadoHabitacion.DISPONIBLE){
-            System.out.println("La habitacion ya se encuentra disponible actualmente");
+        if(habitacion.getEstado() == estado){
+            System.out.println("La habitacion ya se encuentra "+estado+" actualmente");
         }else{
             for (Reserva reserva : miHotel.getReservas()){
-                if (reserva.getHabitacion().equals(habitacion)){
-                    if(reserva.getEntrada().equals(fecha_actual)){
-                        reserva.setEstadoReserva(EstadoReserva.CANCELADA);
+                if(reserva.getHabitacion().equals(habitacion)){
+                    boolean cond1 = reserva.getEstadoReserva()==EstadoReserva.CONFIRMADA;
+                    boolean cond2 = reserva.getEntrada().equals(fecha_actual);
+                    boolean cond3 = fecha_actual.isAfter(reserva.getEntrada()) && fecha_actual.isBefore(reserva.getSalida());
+                    if (cond1 && (cond2||cond3)){
+                        if(cond2){
+                            reserva.setEstadoReserva(EstadoReserva.CANCELADA);
+                        }
+                        else {
+                            reserva.setSalida(fecha_actual.minusDays(1));
+                        }
+                        break;
                     }
-                    else {
-                        reserva.setSalida(fecha_actual.minusDays(1));
-                    }
-                    break;
                 }
             }
+            habitacion.setEstado(estado);
+            System.out.println("La habitacion "+n_habitacion+" se ha puesto en estado "+estado);
         }
-        habitacion.setEstado(EstadoHabitacion.DISPONIBLE);
+    }
+    
+    public static void marcar_disponible(){
+        cambiar_estado(EstadoHabitacion.DISPONIBLE);
     }
     
     public static void marcar_mantenimiento(){
-        Integer n_habitacion = null;
-        Habitacion habitacion = null;
-        do{
-            n_habitacion = validar_int("Ingrese el numero de habitacion: ");
-            for (Habitacion hab : miHotel.getHabitaciones()){
-                if (n_habitacion == hab.getNumero()){
-                    habitacion = hab;
-                    break;
-                }
-            }
-            if (habitacion == null){
-                System.out.println("Ingrese una habitacion existente");
-                n_habitacion = null;
-            }
-        }while(n_habitacion == null);
-        
-        if(habitacion.getEstado() == EstadoHabitacion.MANTENIMIENTO){
-            System.out.println("La habitacion ya se encuentra en mantenimiento actualmente");
-        }else{
-            for (Reserva reserva : miHotel.getReservas()){
-                if (reserva.getHabitacion().equals(habitacion)){
-                    if(reserva.getEntrada().equals(fecha_actual)){
-                        reserva.setEstadoReserva(EstadoReserva.CANCELADA);
-                    }
-                    else {
-                        reserva.setSalida(fecha_actual.minusDays(1));
-                    }
-                    break;
-                }
-            }
-        }
-        habitacion.setEstado(EstadoHabitacion.MANTENIMIENTO);
+        cambiar_estado(EstadoHabitacion.MANTENIMIENTO);
     }
 }
-
-
-    
-        
-        
-
-
