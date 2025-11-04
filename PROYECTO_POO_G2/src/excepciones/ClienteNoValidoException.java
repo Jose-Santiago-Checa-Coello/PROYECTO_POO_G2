@@ -8,8 +8,8 @@ package excepciones;
  *
  * @author HP
  */
-public class ReservaInvalidaException extends Exception {
-    public ReservaInvalidaException(String mensaje){
+public class ClienteNoValidoException extends Exception {
+    public ClienteNoValidoException(String mensaje){
         super(mensaje);
     }
     
