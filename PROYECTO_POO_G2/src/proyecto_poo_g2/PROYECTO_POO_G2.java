@@ -37,26 +37,23 @@ public class PROYECTO_POO_G2 {
     
     public static void main(String[] args) {
         //___________________________________Datos de prueba___________________________________________
-        Habitacion habitacion_prueba = new HabitacionEstandar(101, new BigDecimal("50.00"));
-        miHotel.agregarHabitacion(habitacion_prueba);
-        miHotel.agregarHabitacion(new HabitacionEstandar(102, new BigDecimal("55.00")));
-        miHotel.agregarHabitacion(new HabitacionSuite(201, new BigDecimal("90.00"), new BigDecimal("30.00")));
-        miHotel.agregarHabitacion(new HabitacionSuite(202, new BigDecimal("100.00"), new BigDecimal("40.00")));
-        miHotel.agregarHabitacion(new HabitacionEstandar(103, new BigDecimal("60.00")));
+        Habitacion habitacion_prueba_1 = new HabitacionEstandar(101, new BigDecimal("50.00"));
+        miHotel.agregarHabitacion(habitacion_prueba_1);
+        Habitacion habitacion_prueba_2 = new HabitacionEstandar(102, new BigDecimal("55.00"));
+        miHotel.agregarHabitacion(habitacion_prueba_2);
+        Habitacion habitacion_prueba_3 = new HabitacionSuite(201, new BigDecimal("90.00"), new BigDecimal("30.00"));
+        miHotel.agregarHabitacion(habitacion_prueba_3);
+        Habitacion habitacion_prueba_4 = new HabitacionSuite(202, new BigDecimal("100.00"), new BigDecimal("40.00"));
+        miHotel.agregarHabitacion(habitacion_prueba_4);
+        Habitacion habitacion_prueba_5 = new HabitacionEstandar(103, new BigDecimal("60.00"));
+        miHotel.agregarHabitacion(habitacion_prueba_5);
 
-        Cliente cliente_prueba = new Cliente("0940315229","Juan Pérez", "0902030405");
-        miHotel.agregarCliente(cliente_prueba);
-        miHotel.agregarCliente(new Cliente("0919303248","María López", "0922334455"));
-        miHotel.agregarCliente(new Cliente("0903583107","Carlos Ruiz", "0966778899"));
-        try {
-            miHotel.agregarReserva(new Reserva(cliente_prueba,habitacion_prueba,LocalDate.of(2025,11,2),LocalDate.of(2025,11,3),EstadoReserva.CONFIRMADA));
-            miHotel.agregarReserva(new Reserva(cliente_prueba,habitacion_prueba,LocalDate.of(2025,11,3),LocalDate.of(2025,11,6),EstadoReserva.CONFIRMADA));
-            miHotel.agregarReserva(new Reserva(cliente_prueba,habitacion_prueba,LocalDate.of(2025,12,05),LocalDate.of(2025,12,10),EstadoReserva.CONFIRMADA));
-        
-        } catch (FechasInvalidasException ex) {
-            System.out.println(ex.getMessage());
-            System.exit(0);
-        }
+        Cliente cliente_prueba_1 = new Cliente("0940315229","Juan Pérez", "0902030405");
+        miHotel.agregarCliente(cliente_prueba_1);
+        Cliente cliente_prueba_2 = new Cliente("0919303248","María López", "0922334455");
+        miHotel.agregarCliente(cliente_prueba_2);
+        Cliente cliente_prueba_3 = new Cliente("0903583107","Carlos Ruiz", "0966778899");
+        miHotel.agregarCliente(cliente_prueba_3);
         
         int opciones = -1;
         
