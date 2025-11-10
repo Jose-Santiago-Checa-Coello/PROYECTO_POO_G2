@@ -9,21 +9,26 @@ import java.time.format.DateTimeFormatter;
 import java.math.RoundingMode;
 
 public class Factura {
-    private BigDecimal porcentajeIva;
+    private static BigDecimal porcentajeIva = new BigDecimal("0.15");
     private Reserva reserva;
     
     public Factura(Reserva reserva){
         this.reserva=reserva;
-        this.porcentajeIva= new BigDecimal("0.15");
     }
     public BigDecimal getImpuestoPorcentaje(){
         return porcentajeIva;
     }
-    public String generarTexto(){
+    public String toString(){
         DateTimeFormatter f= DateTimeFormatter.ofPattern("dd-MM-yyyy");
         BigDecimal subtotal= reserva.getTotal();
         BigDecimal impuesto= subtotal.multiply(porcentajeIva).setScale(2, RoundingMode.HALF_UP);
         BigDecimal totalConIva=subtotal.add(impuesto).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal tarifa = null;
+        if (reserva.getHabitacion() instanceof HabitacionEstandar){
+            tarifa = reserva.getHabitacion().getTarifaBase();
+        }else if (reserva.getHabitacion() instanceof HabitacionSuite){
+            tarifa = reserva.getHabitacion().calcularTarifaBase();
+        }
         
         
         String texto= "========== FACTURA ==========\n" +
@@ -35,7 +40,8 @@ public class Factura {
                    "Entrada: " + reserva.getEntrada().format(f) + "\n" +
                    "Salida: " + reserva.getSalida().format(f) + "\n" +
                    "Noches: " + reserva.noches() + "\n" +
-                   "Tarifa por noche: " + reserva.getHabitacion().getTarifaBase().setScale(2, RoundingMode.HALF_UP) + "\n" +
+                //ERROR: SE ESTA ENVIANDO 0 EN LA TARIFA BASE (TAMBIEN REVISAR QUE LA TARIFA POR NOCHE CAMBIA SI ES SUITE)
+                   "Tarifa por noche: " + tarifa + "\n" +
                    "Subtotal: " +subtotal.setScale(2, RoundingMode.HALF_UP) + "\n" +
                    "Impuesto: " + porcentajeIva.multiply(new BigDecimal("100")).setScale(0) + "%): $" + impuesto + "\n" +
                    "-------------------------------\n" +

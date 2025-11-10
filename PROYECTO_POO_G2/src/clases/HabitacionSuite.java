@@ -31,7 +31,7 @@ public class HabitacionSuite extends Habitacion{
     }
     
     public String toString (){
-        return "| Habitación N°:" +getNumero()+" | Tipo: "+getTipo()+" | Precio: "+calcularTarifaBase()+ "| Estado: "+getEstado();
+        return "| Habitación N°: " +getNumero()+" | Tipo: "+getTipo()+" | Precio: "+calcularTarifaBase()+ "| Estado: "+getEstado();
     }
 }
         

@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
 import java.time.temporal.ChronoUnit;
+import excepciones.*;
 /**
  *
  * @author HP
@@ -23,13 +24,14 @@ public class Reserva {
     private LocalDate salida;
     
     public Reserva(Cliente cliente, Habitacion habitacion,
-            LocalDate entrada, LocalDate salida){
-                
+            LocalDate entrada, LocalDate salida, EstadoReserva estado) throws FechasInvalidasException{
+            if (!entrada.isBefore(salida)) {
+                    throw new FechasInvalidasException("La fecha de entrada debe ser anterior a la de salida");
+                }
             this.codigo = contador++;
             this.cliente= cliente;
-            this.codigo= codigo;
             this.entrada= entrada;
-            this.estado= EstadoReserva.PENDIENTE;
+            this.estado= estado;
             this.salida= salida;
             this.habitacion= habitacion;
             this.total= calcularTotal();
@@ -63,7 +65,6 @@ public class Reserva {
         return habitacion;
     }
     public BigDecimal getTotal(){
-        
         return total;
     }
     public LocalDate getSalida(){
