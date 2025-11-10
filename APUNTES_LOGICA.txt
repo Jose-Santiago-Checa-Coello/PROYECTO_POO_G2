@@ -1,0 +1,36 @@
+cambios necesarios
+1. La fecha de salida no se toma en cuenta en las reservas (Entrada menor que salida)
+LISTO
+2. Intento de solapamiento debe lanzar HabitacionNoDisponibleException / Intento de fecha erronea debe lanzar FechasInvalidasException
+LISTO
+3. Habitaciones disponibles entre fechas devuelve almenos 1 resultado (se refiere a las habitaciones y clientes ya creados)
+LISTO
+4. Imprimir la factura con 2 decimales y todos sus campos
+LISTO
+5. Validaciones con excepciones personalizadas y manejo con try/catch en main
+HabitacionNoDisponibleException LISTO
+FechasInvalidasException LISTO
+ClienteNoValidoException LISTO
+6. Las reservas de un cliente deben ordenarse por fecha de entrada
+LISTO
+
+Logica de marcación a mantenimiento o disponible: 
+1. si hay una reserva que inicia justo hoy (el mismo dia donde la marco disponible o mantenimiento) entonces esta reserva se cancela (Sin importar si estaba confirmada o pendiente)
+2. si hay una reserva que inicio antes de hoy, entonces 
+	2.1 si la reserva termina hoy, la reserva ya deberia estar como finalizada (no se cambia)
+	2.2 si la reserva termina despues de hoy, la fecha de salida de dicha reserva se cambia para hoy 
+
+Logica de reserva y habitaciones disponibles:
+1. Una habitacion se presenta como disponible si es que el rango de fechas analizado no solapa con el rango de fechas (fecha_entrada,fecha_salida) de alguna reserva sobre dicha habitacion, esto sin incluir la fecha de salida en el solapamiento
+
+Logica del calculo de ganancias entre fechas:
+1. No se incluye la noche de salida en el calculo de ganancias
+2. No se incluye el IVA en el calculo de ganancias
+3. Si una reserva es pendiente o cancelada no se toma en cuenta en el calculo de ganancias
+
+Logica de crear reservas
+1. Una reserva recien creada siempre esta en estado pendiente
+2. La reserva pasa a estar confirmada si es que se emite su factura
+3. Si una reserva sigue pendiente al dia siguiente de la fecha de entrada, la reserva pasa a estar cancelada
+4. Una reserva pendiente aun puede evitar que se reserve esa misma habitacion en esas mismas fechas
+5. Si una reserva ha sido confirmada y la fecha actual es su dia de salida, la habitacion se marca disponible y la reserva finalizada
